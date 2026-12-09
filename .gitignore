@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.exemple
+
+# Données : jamais dans le dépôt (la démo se régénère avec generer_donnees_demo.py)
+data/
+frontend/donnees_metier/
+*.xlsx
+*.xls
+*.csv
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/

@@ -1,0 +1,86 @@
+# ==============================================================================
+#  config.toml — configuration Streamlit du Reporting Mensuel LeaseCo
+# ==============================================================================
+#
+#  A PLACER dans un sous-dossier .streamlit/ a cote de app_mois.py :
+#
+#     frontend/
+#     ├── .streamlit/
+#     │   └── config.toml      <- ce fichier
+#     ├── static/fonts/        <- polices de la charte LeaseCo (servies par Streamlit)
+#     ├── app_mois.py
+#     └── ...
+#
+#  POURQUOI CE FICHIER EST INDISPENSABLE
+#  --------------------------------------
+#  Sans lui, Streamlit adopte le theme du NAVIGATEUR. En fixant la base ici,
+#  le point de depart est le meme pour tout le monde ; la bascule clair /
+#  sombre du tableau de bord se fait ensuite dans app_mois.py.
+#
+#  v2 (17/10/2026) : couleurs, polices et rayons de la charte LeaseCo,
+#  repris de l'application LeaseCo Atlas.
+# ==============================================================================
+
+[server]
+# Le fichier de reporting et les depots metier peuvent etre volumineux.
+maxUploadSize = 50
+# Application interne : pas de collecte d'usage vers l'exterieur.
+headless = true
+# Sert le dossier frontend/static (polices auto-hebergees) : aucun appel a
+# Google Fonts, indispensable si les postes n'ont pas acces a Internet.
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Les messages d'erreur techniques ne doivent pas s'afficher aux utilisateurs
+# metier. Les traces restent dans la console du serveur.
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+# Base fixe. L'application surcharge ensuite les couleurs elle-meme.
+base = "light"
+
+# Charte LeaseCo : bleu #015488, jaune #FCC101, bleu acier #6083AD,
+# creme #FFEDBF. Appliquee aux widgets natifs (curseurs, cases a cocher,
+# interrupteurs) que le CSS ne peut pas toujours atteindre.
+primaryColor = "#015488"
+backgroundColor = "#F5F7FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B2E4F"
+borderColor = "#D2DCE6"
+linkColor = "#015488"
+
+# Polices : Familjen Grotesk (texte, chiffres tabulaires) et Archivo (titres).
+font = "Familjen Grotesk, Segoe UI, sans-serif"
+headingFont = "Archivo, Arial Narrow, sans-serif"
+headingFontWeights = [650, 650, 600, 600, 600, 600]
+baseFontSize = 15
+# Rayons tres faibles : un style sobre de « document officiel ».
+baseRadius = "3px"
+buttonRadius = "3px"
+showWidgetBorder = true
+chartCategoricalColors = ["#015488", "#FCC101", "#6083AD", "#8A5A00", "#9DB1C6"]
+
+[[theme.fontFaces]]
+family = "Familjen Grotesk"
+url = "app/static/fonts/familjen-grotesk-variable.woff2"
+weight = "400 700"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Archivo"
+url = "app/static/fonts/archivo-variable.woff2"
+weight = "100 900"
+style = "normal"
+
+# Barre laterale en bleu LeaseCo plein (les controles y prennent le jaune).
+[theme.sidebar]
+backgroundColor = "#015488"
+secondaryBackgroundColor = "#0D4C7C"
+textColor = "#FFFFFF"
+primaryColor = "#FCC101"
+borderColor = "#2F6F9F"
+linkColor = "#FCC101"
