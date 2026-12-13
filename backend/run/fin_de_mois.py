@@ -65,7 +65,7 @@ JUSQUA = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--jusqua=")
 SUFFIXE = get_suffixe_bases()
 TEST = bool(SUFFIXE)
 
-# AJOUTE (22/10/2026, integration v2) : verrou d'installation. Cet
+# Verrou d'installation. Cet
 # orchestrateur ne lit pas MODE_TEST ; --reel est la seule facon d'ecrire.
 # Pour qu'une copie de TEST du projet (v2 de test, poste de developpement)
 # ne puisse jamais restaurer des bases, modifier le CR, inserer des
@@ -127,7 +127,7 @@ NOTE_DEPOTS = ""   # phrase ajoutee au mail si LLD / CMP pas encore deposes
 
 def _note_depots_metier(resultat: dict) -> str:
     """
-    AJOUTE (22/10/2026). Le 1er du mois, la LLD et le CMP (depots des
+    Le 1er du mois, la LLD et le CMP (depots des
     metiers) ne sont en general pas encore deposes : leurs feuilles sont
     vides dans le classeur envoye. On le dit dans le mail plutot que de
     laisser croire a un oubli. Lit les messages deja produits par
@@ -204,7 +204,7 @@ def etape_controles() -> str:
                          f"un test ecrirait dans une vraie ENTREPOT. Fixer BASE_ENTREPOT sur une "
                          f"base de test (ex. ENTREPOT{MOIS:02d}{ANNEE}{SUFFIXE}).")
 
-    # AJOUTE (22/10/2026) : les bases arretees doivent etre CELLES du mois
+    # Les bases arretees doivent etre CELLES du mois
     # traite. Protege contre un nom ecrit en dur dans le .env et oublie
     # (ex. BASE_GESTION=GESTION092026 encore en place le 1er decembre) : le
     # classeur de novembre serait sinon construit sur l'arrete de septembre,
@@ -358,7 +358,7 @@ def etape_archive() -> str:
         raise EchecEtape(resultat["message"])
     for alerte in resultat.get("alertes", []):
         journal(f"  alerte : {alerte}")
-    # AJOUTE (22/10/2026) : une table rejetee (ex. agence inconnue dans
+    # Une table rejetee (ex. agence inconnue dans
     # _Branch_Parameters) donne un classeur INCOMPLET. Il ne doit jamais
     # partir aux managers : arret + mail d'alerte. Le classeur reste sur
     # disque pour diagnostic ; la version precedente est dans _sauvegardes.
@@ -483,7 +483,7 @@ def etape_comparaison() -> str:
         return RESUME_COMPARAISON
     wa = openpyxl.load_workbook(officiel, data_only=True)
     wb = openpyxl.load_workbook(produit, data_only=True)
-    # CHANGE (27/10/2026) : on ouvre aussi les deux classeurs AVEC leurs
+    # On ouvre aussi les deux classeurs AVEC leurs
     # formules. Une formule dont le resultat n'est pas enregistre (fichier
     # re-enregistre par Python) se lit comme une
     # case vide : ce n'est pas un ecart, juste une case non comparable. Excel

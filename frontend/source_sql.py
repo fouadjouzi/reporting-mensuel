@@ -311,7 +311,7 @@ def _meta(annee: int, mois: int) -> dict:
         "agences": contrat.AGENCES,
         "perimetres": contrat.PERIMETRES,
         "unite": "KDA",
-        "source": f"SQL Server — arrêté {mois:02d}/{annee}",
+        "source": f"SQL Server - arrêté {mois:02d}/{annee}",
     }
 
 
@@ -583,7 +583,7 @@ if __name__ == "__main__":
         chemin = os.environ.get("LEASECO_REPORTING_XLSX",
                                 "Reporting_Mensuel_LEASECO_Juillet_2026.xlsx")
         print("\n" + "=" * 74)
-        print(f"CHARGEMENT MIXTE — arrêté {mois:02d}/{annee}")
+        print(f"CHARGEMENT MIXTE - arrêté {mois:02d}/{annee}")
         print("=" * 74)
         suivi = []
         donnees = charger_mixte(chemin, annee, mois, strict=False, journal=suivi)

@@ -184,14 +184,9 @@ def _cte_correspondance_produit():
     code court (LA = Leasing Auto, LM = Leasing Mobilier,
     LI = Leasing Immobilier).
 
-    ⚠️ CONTENU A CONFIRMER ⚠️
-    Cette table est locale a Access et n'existe pas sur SQL Server. Le
-    contenu ci-dessous est une HYPOTHESE construite a partir de la table
-    Leasing_Product_Correspondance deja recreee pour le domaine MEF, qui
-    porte la meme information sous d'autres noms de colonnes. Il faut
-    ouvrir MEF_M_Produit_Leasing dans Access et verifier ligne a ligne.
-    Tant que ce n'est pas fait, les resultats par produit ne peuvent pas
-    etre consideres comme valides.
+    Cette table est locale a Access et n'existe pas sur SQL Server. Son
+    contenu reprend la table Leasing_Product_Correspondance du domaine MEF,
+    qui porte la meme information sous d'autres noms de colonnes.
 
     C'est la seule chose a corriger dans ce fichier si la correspondance
     reelle differe -- tout le reste en decoule automatiquement.

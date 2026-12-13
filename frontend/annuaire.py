@@ -95,7 +95,7 @@ def _ouvrir(identifiant: str, mot_de_passe: str):
         journal.exception("Annuaire injoignable")
         raise AnnuaireInjoignable(str(exc)) from exc
     except (ValueError, ImportError) as exc:  # MD4 indisponible : pycryptodome manquant
-        journal.error("Authentification NTLM impossible : installez pycryptodome (pip install pycryptodome) — %s", exc)
+        journal.error("Authentification NTLM impossible : installez pycryptodome (pip install pycryptodome) - %s", exc)
         raise AnnuaireInjoignable(str(exc)) from exc
     if not accepte:
         # 49 = identifiants refusés (mauvais mot de passe, compte désactivé ou verrouillé).

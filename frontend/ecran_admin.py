@@ -244,9 +244,8 @@ def _bloc_modifier_role(utilisateur: dict) -> None:
                         format_func=lambda c: roles[c]["libelle"])
     role = roles[code]
     if code == auth_config.ROLE_VERROUILLE:
-        st.info("Le rôle **Administration** est verrouillé : il garde toujours tous "
-                "les droits, pour qu'une fausse manipulation ne puisse jamais "
-                "retirer à tout le monde l'accès à cet onglet.")
+        st.info("Le rôle **Administration** garde tous les droits et ne peut pas "
+                "être modifié.")
         return
 
     # Une cle de formulaire par role : en changeant de role dans la liste,
@@ -333,9 +332,8 @@ def _sous_onglet_droits(utilisateur: dict, outils, peut_modifier: bool) -> None:
         return
     st.write("")
     st.markdown("**Modifier un rôle**")
-    st.caption("Les changements s'appliquent immédiatement, dès le clic suivant des "
-               "personnes concernées, et sont tracés dans le journal « Modifications "
-               "des accès ».")
+    st.caption("Les changements s'appliquent au clic suivant des personnes "
+               "concernées et sont tracés dans le journal « Modifications des accès ».")
     _bloc_modifier_role(utilisateur)
     with st.expander("Créer un rôle"):
         _bloc_creer_role(utilisateur)
@@ -380,9 +378,7 @@ def _sous_onglet_sessions(utilisateur: dict, outils) -> None:
     # deconnecter : la session expire alors d'elle-meme).
     lignes.sort(key=lambda l: l["_inactif"])
 
-    st.caption(f"Sessions actives (fermées automatiquement après {duree} minutes "
-               f"d'inactivité). Une session fermée ici renvoie la personne à "
-               f"l'écran de connexion à son clic suivant.")
+    st.caption(f"Sessions actives (fermées après {duree} minutes d'inactivité).")
     if not lignes:
         st.info("Aucune autre session active.")
         return
@@ -460,7 +456,7 @@ def _cartes_connexions(df: pd.DataFrame, outils) -> None:
 
 
 def _journal_technique() -> None:
-    # CHANGE (22/10/2026) : on lit aussi les sous-dossiers, pour les journaux
+    # On lit aussi les sous-dossiers, pour les journaux
     # de la fin de mois automatique (data/logs/fin_de_mois/AAAA-MM.log).
     fichiers = (sorted(DOSSIER_LOGS.rglob("*.log"),
                        key=lambda f: f.stat().st_mtime, reverse=True)
@@ -478,7 +474,7 @@ def _journal_technique() -> None:
     except OSError:
         st.warning("Fichier illisible pour le moment.")
         return
-    st.caption(f"{len(lignes)} lignes — les 300 plus récentes ci-dessous "
+    st.caption(f"{len(lignes)} lignes - les 300 plus récentes ci-dessous "
                f"(dernière modification : "
                f"{datetime.fromtimestamp(chemin.stat().st_mtime):%d/%m/%Y %H:%M}).")
     st.code("\n".join(lignes[-300:]) or "(vide)", language=None)

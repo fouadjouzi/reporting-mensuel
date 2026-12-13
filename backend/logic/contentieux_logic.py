@@ -675,7 +675,7 @@ def table_contentieux(cnx, annee: int, mois: int):
             df.loc[m, "masse_debut"] = ligne_photo["masse_debut_mois"]
         df.loc[(df["agence"] == "LeaseCo") & masque_mois, "masse_debut"] = masse_leaseco
 
-        # CHANGE (30/09/2026) : regle validee avec le metier le 29/09/2026
+        # Regle validee avec le metier le 29/09/2026
         # -- masse fin = masse debut + nouvelles entrees + facturation
         # additionnelle, SANS soustraire les encaissements (formule
         # d'origine du modele Excel, =H+I+J). Avant, ce calcul-ci

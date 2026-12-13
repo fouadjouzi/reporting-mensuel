@@ -237,7 +237,7 @@ def _mef_mois(mois: int, annee: int) -> tuple[pd.DataFrame, pd.DataFrame]:
                      mef_leaseco_global], ignore_index=True)
 
     # --- Taux : moyenne ARITHMETIQUE SIMPLE au niveau agence x produit ------
-    # CHANGE le 29/08/2026, DEUXIEME PASSE : passer a une moyenne simple
+    # Passer a une moyenne simple
     # ne suffisait pas -- "la moyenne de plusieurs moyennes d'agences"
     # n'est PAS mathematiquement egale a "une moyenne unique sur tous les
     # contrats nationaux", sauf si chaque agence avait exactement le meme
@@ -267,7 +267,7 @@ def _mef_mois(mois: int, annee: int) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     taux_leaseco_global = pd.DataFrame({
         "agence": ["LeaseCo"], "produit": ["Global"],
-        # CHANGE le 29/08/2026 : confirme par le metier, la cellule Excel
+        # Confirme par le metier, la cellule Excel
         # existante utilise =MOYENNE(C47;F47;I47) -- une moyenne simple
         # des 3 colonnes produit de la MEME ligne (Auto/Mobilier/
         # Immobilier), pas une moyenne sur toutes les lignes agence x

@@ -1078,7 +1078,7 @@ def extraire_lld_long(feuille, annee_n: int | None = None
         brut = feuille.cell(1, 13).value
         annee_n = int(brut) if isinstance(brut, (int, float)) and brut > 1900 else None
     if annee_n is None:
-        # CORRIGE (30/09/2026) : M1 est une FORMULE (='Budget annuel'!E1),
+        # M1 est une FORMULE (='Budget annuel'!E1),
         # souvent illisible dans un fichier depose. L'ancien repli "annee
         # du jour" etait faux en janvier : un LLD de decembre 2026 depose
         # le 5 janvier 2027 aurait ete range en 2027. Regle : si le fichier
@@ -1307,7 +1307,7 @@ def resoudre_source_pour_date(date_cible,
          plus fraiche et la plus fiable).
 
     Si l'instantane exact n'existe pas (tache pas encore executee ce
-    jour-la), AUCUN REPLI n'est tente (CHANGE le 26/08/2026 -- avant ce
+    jour-la), AUCUN REPLI n'est tente (avant ce
     correctif, la fonction remontait silencieusement au dernier
     instantane disponible, avec juste un badge discret pour le signaler).
     Desormais, une date sans donnee renvoie une structure vide, avec
@@ -1324,7 +1324,7 @@ def resoudre_source_pour_date(date_cible,
     chemin = chemin_instantane(date_cible, dossier_instantanes)
 
     if not os.path.exists(chemin):
-        # CHANGE le 26/08/2026 : ne remonte PLUS automatiquement au dernier
+        # Ne remonte PLUS automatiquement au dernier
         # instantane disponible avant 'date_cible'. Avant ce correctif, une
         # date sans donnee affichait silencieusement une AUTRE date (celle
         # trouvee en remontant jour par jour), avec juste un badge discret
@@ -1413,7 +1413,7 @@ def _fusionner_n1_depuis_archive(donnees: "ReportingData", date_reelle,
         colonnes_dispo = [c for c in colonnes_n1 if c in source.columns]
         if not colonnes_dispo:
             continue
-        # CORRIGE le 26/08/2026 : ce filtre ne gardait que la ligne du mois
+        # Ce filtre ne gardait que la ligne du mois
         # de reporting dans l'archive source, AVANT la fusion -- alors que
         # 'mois_num' fait deja partie de 'cles', donc le merge() plus bas
         # sait deja aligner chaque mois avec son homologue de l'an dernier.

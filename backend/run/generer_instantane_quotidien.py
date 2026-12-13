@@ -168,7 +168,7 @@ def generer(date_cible: datetime.date | None = None,
     finally:
         connexion.close()
 
-    # AJOUTE (30/09/2026) : mois passes repris de l'archive mensuelle
+    # Mois passes repris de l'archive mensuelle
     tables_calculees = _completer_historique_depuis_archive(
         date_cible, tables_calculees)
     _ecrire_classeur(date_cible, tables_calculees)
@@ -183,7 +183,7 @@ TABLES_A_COMPLETER = ["commercial", "stock", "encours", "recouvrement",
 def _completer_historique_depuis_archive(date_cible: datetime.date,
                                          tables: dict) -> dict:
     """
-    AJOUTE le 30/09/2026 -- comble les mois PASSES (janvier a mois-1) que
+    Comble les mois PASSES (janvier a mois-1) que
     le direct SQL ne sait pas reconstituer, a partir de la derniere
     archive mensuelle de la meme annee.
 
@@ -294,7 +294,7 @@ def _charger_budget_le_plus_recent(date_cible: datetime.date,
         if chemin is not None:
             try:
                 donnees = ds.charger_depuis_excel(str(chemin))
-                # CORRIGE le 29/08/2026 : ".empty" verifie seulement "zero
+                # ".empty" verifie seulement "zero
                 # ligne" -- une archive fraichement reconstruite (LLD/CMP
                 # ou generer_archive_mensuelle) peut avoir 120 LIGNES mais
                 # des cellules "Cumul"/"Budget" pas encore recalculees, donc
@@ -450,7 +450,7 @@ def rafraichir_budget(date_cible: datetime.date) -> dict | None:
     budget_deja_present = tables.get("budget", contrat.dataframe_vide("budget"))
     df_budget = _charger_budget_le_plus_recent(date_cible)
 
-    # CORRIGE le 29/08/2026 : ne JAMAIS ecraser un Budget deja present et
+    # Ne JAMAIS ecraser un Budget deja present et
     # UTILISABLE par un rechargement qui revient sans vraies valeurs --
     # garde-fou contre une lecture ratee TRANSITOIRE (par exemple juste
     # apres que l'archive vient d'etre reconstruite + recalculee : le
@@ -482,7 +482,7 @@ def rafraichir_lld(date_cible: datetime.date) -> dict:
     Alimentation), pour que le dashboard reflete le nouveau depot
     immediatement, sans attendre la prochaine generation quotidienne.
 
-    Budget AUSSI rafraichie ici (CORRIGE le 28/08/2026) : la version
+    Budget AUSSI rafraichie ici : la version
     precedente se contentait de PRESERVER la feuille Budget deja presente
     dans le fichier, sans jamais la reactualiser. Consequence concrete :
     si Budget etait reste casse suite a un recalcul manque plus tot (voir
@@ -516,7 +516,7 @@ def rafraichir_lld(date_cible: datetime.date) -> dict:
         else:
             tables[nom_table] = contrat.dataframe_vide(nom_table)
 
-    # CORRIGE le 29/08/2026, RETOUR EN ARRIERE ASSUME : cette fonction
+    # Cette fonction
     # rechargeait AUSSI le Budget depuis l'archive (ajoute le 28/08/2026)
     # -- mauvaise idee, revenue mordre : un depot LLD peut arriver juste
     # apres que remplir_lld_cmp() ait touche a CETTE MEME archive (pour y
@@ -632,7 +632,7 @@ if __name__ == "__main__":
         if info["succes"]:
             print(f"  [OK]   {nom_table:14s} {info['lignes']} lignes")
         else:
-            # CORRIGE (22/10/2026) : une table simplement VIDE (ex. LLD jamais
+            # Une table simplement VIDE (ex. LLD jamais
             # deposee) n'a pas de message d'erreur ; l'affichage plantait ici,
             # AVANT la generation du classeur du dernier jour.
             print(f"  [ .. ] {nom_table:14s} {info.get('erreur', 'aucune donnée')}")
@@ -661,7 +661,7 @@ if __name__ == "__main__":
         import archive_mensuelle
         from backend.config import get_date_reference
 
-        # AJOUTE (22/10/2026, fin de mois automatique) : le classeur d'un mois
+        # Le classeur d'un mois
         # n'est produit QUE si ce mois est termine (lancement le 1er ou plus
         # tard). Le dernier jour lui-meme, la sauvegarde du soir n'existe pas
         # encore : avec BASE_GESTION=AUTO, le classeur serait construit sur
@@ -709,7 +709,7 @@ if __name__ == "__main__":
                       f"{cible.strftime('%B %Y')} tant que ce point n'est pas "
                       f"résolu manuellement.")
             else:
-                # CORRIGE le 29/08/2026 : rafraichir_budget() existait deja
+                # Rafraichir_budget() existait deja
                 # (bug trouve le 27/08/2026 -- Budget charge AVANT que
                 # l'archive ne soit reconstruite, donc toujours en retard
                 # d'un cran) mais n'etait jamais appelee nulle part -- un

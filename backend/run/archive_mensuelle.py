@@ -92,7 +92,7 @@ RACINE_PROJET = Path(__file__).resolve().parent.parent.parent
 # l'oubli plus facilement en revue de code.
 
 BLOCS_COMMERCIAL = {
-    # CORRIGE (29/09/2026) : "ligne_cumul" (realise cumule, lu par l'onglet
+    # "ligne_cumul" (realise cumule, lu par l'onglet
     # Budget & Ecarts) et "ligne_budget" (cible proratee) manquaient ici --
     # le code plus bas qui les utilise (pos.get(...)) ne levait pas
     # d'erreur en leur absence, il ecrivait juste silencieusement RIEN.
@@ -116,7 +116,7 @@ LIGNE_QUALITE = {
 }
 
 FEUILLES_PERIMETRE = ["LeaseCo"] + contrat.AGENCES
-# CORRIGE le 26/08/2026 : ce chemin ne remontait qu'UN SEUL niveau
+# Ce chemin ne remontait qu'UN SEUL niveau
 # (backend/run/.. = backend/), alors qu'il en faut DEUX pour atteindre la
 # racine du projet depuis backend/run/ -- resultat, le defaut pointait
 # vers backend/data/archives_mensuelles (inexistant) au lieu de
@@ -292,7 +292,7 @@ def _lire_n_de_larchive(chemin: Path, nom_feuille: str, ligne: int,
 
 def _somme_des_mois(feuille, ligne_debut: int, mois: int, colonne: int):
     """
-    AJOUTE (21/10/2026) : somme des cases NUMERIQUES d'une colonne, de
+    Somme des cases NUMERIQUES d'une colonne, de
     janvier (ligne_debut) jusqu'au mois du reporting inclus. Les cases
     vides ou "NC" sont ignorees, comme le fait =SUM() dans Excel.
     Renvoie None si aucune case n'est numerique (on ne touche alors pas
@@ -341,7 +341,6 @@ def _lire_budgets_annuels(feuille_budget_annuel) -> dict:
     appartiennent a quelle agence" ne soit jamais defini deux fois de
     facon divergente entre lecture et ecriture.
 
-    AJOUTE (29/09/2026) suite a un constat direct sur le fichier reel :
     le bloc "Global LeaseCo" (lignes 94-99) avait ses libelles mais AUCUNE
     valeur en colonne E -- jamais rempli, contrairement aux 14 agences.
     Voir backfill_budget_global_leaseco.py pour le rattrapage ponctuel qui
@@ -366,7 +365,7 @@ def _lire_budgets_annuels(feuille_budget_annuel) -> dict:
         if isinstance(valeur, (int, float)):
             resultat[(agence_courante, bloc, produit)] = float(valeur)
 
-    # AJOUTE (30/09/2026) : filet de securite -- si le bloc "Global LeaseCo" de
+    # Filet de securite -- si le bloc "Global LeaseCo" de
     # la feuille Budget annuel est vide (cas constate en 2026), on prend la
     # somme des 14 agences, poste par poste (meme regle que
     # backfill_budget_global_leaseco.py).
@@ -397,7 +396,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
     potentiellement issue d'Access.
     """
     # --- Nettoyage des remplissages herites du modele copie --------------
-    # CORRIGE le 29/08/2026 : le modele (recopie chaque mois via
+    # Le modele (recopie chaque mois via
     # shutil.copy2 depuis l'archive precedente) porte un remplissage bleu
     # clair (FFD1F3FF) sur la ligne de juin, dans TOUS les blocs -- un
     # artefact de sa toute premiere creation, jamais notre code qui
@@ -431,7 +430,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
     com_agence = com[com["agence"] == agence] if not com.empty else com
     for bloc, pos in BLOCS_COMMERCIAL.items():
         ligne = pos["ligne_debut"] + (mois - 1)
-        # AJOUTE (29/09/2026) : on retient au passage les valeurs des 3
+        # On retient au passage les valeurs des 3
         # "vrais" produits (Auto, Mobilier, Immobilier), pour pouvoir
         # calculer "Global" nous-memes juste apres -- voir l'explication
         # complete plus bas, avant l'ecriture de "Global".
@@ -440,7 +439,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
 
         for produit, (col_n1, col_n) in COLONNES_PRODUIT.items():
             if produit == "Global":
-                # CORRIGE (29/09/2026) : "Global" (colonnes K/L) est une
+                # "Global" (colonnes K/L) est une
                 # FORMULE Excel dans le modele (=B+E+H, =C+F+I) -- openpyxl
                 # ne l'evalue JAMAIS. Avant ce correctif, on ecrivait "Global"
                 # comme les 3 autres produits, c'est-a-dire SEULEMENT si le
@@ -488,7 +487,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
                 # metier, deja la convention du modele d'origine).
                 feuille.cell(ligne, col_n).value = "NC"
 
-            # CHANGE le 29/08/2026 : pour Taux MEF specifiquement, un N-1
+            # Pour Taux MEF specifiquement, un N-1
             # marque "NC" l'an dernier doit rester "NC" cette annee aussi
             # -- demande explicite du metier ("il les copie tel quel meme
             # si NC"), pas de recalcul, pas de case vide silencieuse.
@@ -512,7 +511,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
         # (colonnes B a M : couvre les 4 produits, N-1 et N).
         _forcer_ligne_en_noir(feuille, ligne, 2, 13)
 
-        # AJOUTE (29/09/2026) : la ligne "cumul" de ce bloc (ligne 22 pour
+        # La ligne "cumul" de ce bloc (ligne 22 pour
         # Approbations, 40 pour Mises en force -- utilisee par l'onglet
         # Budget & Ecarts) est, dans le modele Excel, une pure FORMULE
         # (=SUM(B10:B21) etc.) -- jamais evaluee par openpyxl, donc jamais
@@ -527,7 +526,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
         # Mises en force).
         if bloc in ("Approbations", "Mises en force") and pos.get("ligne_cumul"):
             ligne_cumul = pos["ligne_cumul"]
-            # CORRIGE (21/10/2026) : le cumul est la SOMME DES MOIS AFFICHES
+            # Le cumul est la SOMME DES MOIS AFFICHES
             # sur la feuille (lignes janvier a "mois"), exactement comme la
             # formule d'origine du modele (=SUM(B10:B21)).
             # Avant, il etait recalcule depuis le SQL du jour (valeur_n1),
@@ -556,7 +555,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
             if vals_n1:
                 feuille.cell(ligne_cumul, col_n1_g).value = float(np.nansum(vals_n1))
 
-            # AJOUTE (29/09/2026) : la ligne "budget" (23 pour Approbations,
+            # La ligne "budget" (23 pour Approbations,
             # 41 pour Mises en force) est, dans le modele Excel, une formule
             # cross-feuille ('Budget annuel'!E../12*'Budget annuel'!E2) --
             # jamais evaluee par openpyxl, meme cause que tout le reste de
@@ -582,7 +581,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
                         np.nansum(vals_budget_produits))
 
     # --- Bloc stock (B=global N-1 | C=engages N | D=non engages N) -------
-    # CORRIGE (30/09/2026) : E (global N) etait une FORMULE '=C+D', jamais
+    # E (global N) etait une FORMULE '=C+D', jamais
     # evaluee par openpyxl -- meme piege que Global commercial / cumul
     # Budget / masse_fin Contentieux. Desormais ecrite en dur ci-dessous.
     stock = donnees["stock"]
@@ -643,7 +642,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
     # --- Recouvrement amiable (B=facturation | C=encaissements) ----------
     # E/F (cumuls) VIENNENT MAINTENANT DIRECTEMENT de table_recouvrement()
     # (recouvrement_logic.py), qui les calcule par cumsum() SQL mois par
-    # mois depuis janvier -- CHANGE le 26/08/2026. Auparavant, ces cumuls
+    # mois depuis janvier ; auparavant, ces cumuls
     # etaient reportes depuis le classeur du mois precedent (mecanisme
     # valeurs_precedentes, supprime) : fragile, et source d'un ecart
     # constate face au fichier Access (le cumul de juin d'Access ne
@@ -668,7 +667,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
 
     # --- Recouvrement contentieux (H=masse_debut | I | J | K=masse_fin) --
     # masse_debut ET masse_fin VIENNENT MAINTENANT DIRECTEMENT de
-    # table_contentieux() (contentieux_logic.py) -- CHANGE le 26/08/2026.
+    # table_contentieux() (contentieux_logic.py).
     # Cette table calcule desormais ces deux valeurs par cumul depuis un
     # ANCRAGE reel (calculer_masse_a_recouvrer_par_agence(), mis en cache
     # par backend/run/calculer_ancrage_contentieux.py -- voir ce script
@@ -700,7 +699,7 @@ def _ecrire_feuille(feuille, agence: str, mois: int, donnees: dict,
         feuille.cell(ligne, 9).value = float(nouvelles_entrees)
         feuille.cell(ligne, 10).value = float(facturation_add)
         feuille.cell(ligne, 12).value = float(c_["encaissements"].iloc[0])
-        # CORRIGE (30/09/2026) : masse fin ecrite SEULEMENT si la masse de
+        # Masse fin ecrite SEULEMENT si la masse de
         # debut est connue. Sans elle (base Gestion N-1 non restauree ce
         # mois-la), on aurait ecrit "entrees + facturation" seules -- un
         # chiffre faux et minuscule, qui aurait fait exploser le taux de
@@ -854,7 +853,7 @@ def generer_archive_mensuelle(annee: int, mois: int,
     chemin_archive_n1 = chemin_archive_mois(annee - 1, mois, dossier_archives)
 
     # --- Donnees du mois qui se termine, en direct sur la base de prod -------
-    # CHANGE le 26/08/2026 : une connexion totalement injoignable reste
+    # Une connexion totalement injoignable reste
     # bloquante (rien n'est possible sans base), mais l'echec d'UNE SEULE
     # table SQL parmi les 7 ne bloque plus le reste -- voir la docstring
     # de _construire_donnees_du_mois pour le raisonnement complet.
@@ -866,7 +865,7 @@ def generer_archive_mensuelle(annee: int, mois: int,
 
     # --- Ecriture, feuille par feuille -----------------------------------------
     classeur = openpyxl.load_workbook(chemin_nouveau, data_only=False)
-    # AJOUTE (30/09/2026) : fige les valeurs memorisees des mois deja
+    # Fige les valeurs memorisees des mois deja
     # presents dans la copie (mois precedents), AVANT toute sauvegarde --
     # voir figer_formules_lues().
     figer_formules_lues(classeur, chemin_nouveau, mois_prec)
@@ -1023,7 +1022,7 @@ def _cases_lues(classeur, mois: int):
 
 def figer_formules_lues(classeur_brut, chemin_source, mois: int | None = None) -> int:
     """
-    AJOUTE le 30/09/2026 -- A APPELER JUSTE APRES CHAQUE
+    A APPELER JUSTE APRES CHAQUE
     openpyxl.load_workbook(data_only=False) D'UNE ARCHIVE, AVANT de la
     sauvegarder.
 
@@ -1219,7 +1218,7 @@ def _ecrire_lld(feuille, annee: int, mois: int, df: pd.DataFrame) -> str:
     annee_n1 = annee - 1
     mois_ecrits = []
 
-    # AJOUTE (05/10/2026) : l'historique peut contenir des mois POSTERIEURS
+    # L'historique peut contenir des mois POSTERIEURS
     # a celui de l'archive (ex. depot d'aout applique a l'archive de
     # juillet). On n'ecrit l'annee N que jusqu'au mois de l'archive : le
     # fichier de juillet ne doit pas montrer aout.
@@ -1267,7 +1266,7 @@ def _ecrire_lld(feuille, annee: int, mois: int, df: pd.DataFrame) -> str:
         if not sel_mois["valeur"].dropna().empty:
             mois_ecrits.append(contrat.MOIS_FR[mois_num - 1])
 
-    # AJOUTE (09/11/2026) : le mois de l'archive lui-meme doit refleter
+    # Le mois de l'archive lui-meme doit refleter
     # EXACTEMENT l'historique. S'il n'y a plus rien pour lui (cas d'un depot
     # annule depuis le dashboard), ses cases de l'annee N sont videes ; avant,
     # les chiffres annules restaient dans le classeur. Les mois precedents ne
@@ -1283,7 +1282,7 @@ def _ecrire_lld(feuille, annee: int, mois: int, df: pd.DataFrame) -> str:
 
 def _vider_mois_lld(feuille, mois: int) -> None:
     """
-    AJOUTE le 09/11/2026. Vide les cases de l'annee N d'un mois de la feuille
+    Vide les cases de l'annee N d'un mois de la feuille
     LLD (flotte, clients, facturation), jamais une formule ni l'annee N-1.
     Memes lignes et colonnes que _ecrire_lld.
     """
@@ -1313,7 +1312,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
 
     Retourne un message de statut.
     """
-    # CORRIGE (19/10/2026) -- deux reperes etaient codes en dur et faux :
+    # Deux reperes etaient codes en dur et faux :
     #
     #  1. LES LIGNES. Le code ecrivait les en-tetes de dates en ligne 4 et
     #     les valeurs a partir de la ligne 5. La vraie feuille porte ses
@@ -1398,7 +1397,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
             format_ligne = max(set(ordinaires), key=ordinaires.count) if ordinaires else "General"
             for c in range(COL_DEBUT_VALEURS, derniere + 1):
                 cellule = feuille.cell(r, c)
-                # AJOUTE (21/10/2026) : les FORMULES du modele (marges J- a
+                # Les FORMULES du modele (marges J- a
                 # Q-, totaux du bloc detail : =C6-C9, =SUM(C27:C30)...) ne
                 # sont jamais effacees. Si le depot du metier fournit la
                 # valeur, elle les remplacera plus bas ; sinon la formule
@@ -1414,7 +1413,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
 
     if df.empty:
         _effacer_valeurs()
-        return "aucune donnée CMP disponible — feuille vidée"
+        return "aucune donnée CMP disponible - feuille vidée"
 
     # Verifier si le mois demande est present dans le CSV -- via
     # date_colonne (le VRAI mois de chaque valeur), pas date_arrete
@@ -1429,7 +1428,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
         for t in mois_disponibles
     )
 
-    # CHANGE le 09/11/2026 (demande) : comme la LLD, si le mois de l'archive
+    # Comme la LLD, si le mois de l'archive
     # n'est pas encore depose, on ecrit quand meme les mois disponibles
     # (jusqu'au dernier depose, jamais au-dela du mois de l'archive) au lieu
     # de vider la feuille. La premiere colonne est alors le dernier mois
@@ -1439,7 +1438,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
     note_mois_absent = ""
     if not mois_present:
         note_mois_absent = (f"CMP de {contrat.MOIS_FR[mois - 1]} {annee} non encore "
-                            f"déposé — mois disponibles écrits. ")
+                            f"déposé - mois disponibles écrits. ")
 
     # Colonnes disponibles dans le CSV, triees du plus recent au plus ancien
     dates_dispo = sorted(
@@ -1448,9 +1447,9 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
     )
     if not dates_dispo:
         _effacer_valeurs()
-        return "aucune colonne de date dans le CSV CMP — feuille vidée"
+        return "aucune colonne de date dans le CSV CMP - feuille vidée"
 
-    # AJOUTE (05/10/2026) : jamais de colonne posterieure au mois de
+    # Jamais de colonne posterieure au mois de
     # l'archive (ex. un CMP d'aout deja depose, applique a l'archive de
     # juillet : la feuille de juillet doit s'arreter a juillet).
     dates_dispo = [d for d in dates_dispo
@@ -1459,7 +1458,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
         # Aucun mois depose jusqu'au mois de l'archive : feuille videe (comme avant).
         _effacer_valeurs()
         return (f"CMP de {contrat.MOIS_FR[mois - 1]} {annee} non encore déposé "
-                f"— aucun mois antérieur disponible, feuille vidée")
+                f"- aucun mois antérieur disponible, feuille vidée")
 
     # On garde au plus autant de mois que la feuille a de colonnes
     dates_retenues = dates_dispo[:NB_COLONNES]
@@ -1471,7 +1470,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
     for j, dt in enumerate(dates_retenues):
         entete = feuille.cell(LIGNE_DATES, 3 + j)
         entete.value = dt.to_pydatetime()
-        # CHANGE (21/10/2026) : on garde le format de date du modele s'il en
+        # On garde le format de date du modele s'il en
         # a deja un (ex. "mm-dd-yy" dans le modele de juin) -- on n'impose
         # "DD/MM/YYYY" qu'a une case qui n'avait pas de format de date.
         if not is_date_format(entete.number_format):
@@ -1484,7 +1483,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
         index="code", columns="date_colonne", values="valeur", aggfunc="last"
     )
 
-    # CORRIGE (30/08/2026) : deuxieme pivot, pour le BLOC DETAIL (Emprunts
+    # Deuxieme pivot, pour le BLOC DETAIL (Emprunts
     # Obligataires, Emprunts Bancaires, Immobilisations, Fonds propres...).
     # Ces lignes n'ont PAS de code (A-, B-...) dans le modele -- extraire_
     # cmp() leur donne "code": "" a TOUTES sans distinction, ce qui les
@@ -1500,7 +1499,7 @@ def _ecrire_cmp(feuille, df: pd.DataFrame, annee: int, mois: int) -> str:
     # meme methode que l'extraction utilise deja pour les reperer en
     # lecture (voir index_libelles dans extraire_cmp(), data_source.py).
     #
-    # CORRIGE (29/09/2026) : "code" == "" ne suffit plus des qu'on passe
+    # "code" == "" ne suffit plus des qu'on passe
     # par le CSV historique (magasin.lire_cmp()). extraire_cmp() donne bien
     # "" (chaine vide) directement apres lecture Excel, MAIS une fois ecrit
     # dans le CSV puis relu par pandas.read_csv(), une cellule vide devient
@@ -1590,7 +1589,7 @@ def remplir_lld_cmp(classeur_ou_chemin, annee: int, mois: int) -> dict:
     if isinstance(classeur_ou_chemin, (str, Path)):
         import openpyxl as _opx
         classeur = _opx.load_workbook(str(classeur_ou_chemin), data_only=False)
-        # AJOUTE (30/09/2026) : sans ca, la sauvegarde plus bas effacerait
+        # Sans ca, la sauvegarde plus bas effacerait
         # toutes les valeurs memorisees par Excel -- voir figer_formules_lues()
         figer_formules_lues(classeur, classeur_ou_chemin, mois)
         fermer_apres = True
@@ -1621,7 +1620,7 @@ def remplir_lld_cmp(classeur_ou_chemin, annee: int, mois: int) -> dict:
         if fermer_apres:
             classeur.close()
 
-    # CORRIGE le 26/08/2026 : ce recalcul n'etait declenche que depuis
+    # Ce recalcul n'etait declenche que depuis
     # generer_archive_mensuelle() -- pas ici. Consequence concrete : une
     # mise a jour immediate declenchee par un depot metier (voir app.py,
     # onglet Alimentation) laissait les cellules Cumul/Variation a nouveau
@@ -1635,7 +1634,7 @@ def remplir_lld_cmp(classeur_ou_chemin, annee: int, mois: int) -> dict:
         recalcul_ok, recalcul_message = recalculer_excel.recalculer_si_configure(
             Path(classeur_ou_chemin))
         infos["recalcul"] = recalcul_message
-        # AJOUTE (09/11/2026) : le dashboard en a besoin pour signaler un
+        # Le dashboard en a besoin pour signaler un
         # recalcul rate apres un depot (avant, seul le message etait garde,
         # et personne ne le lisait).
         infos["recalcul_ok"] = recalcul_ok

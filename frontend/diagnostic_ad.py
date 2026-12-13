@@ -1,5 +1,5 @@
 """
-diagnostic_ad.py — vérifie la connexion du Reporting LeaseCo à l'Active Directory.
+diagnostic_ad.py - vérifie la connexion du Reporting LeaseCo à l'Active Directory.
 Repris de LeaseCo Atlas. Aucun mot de passe demandé, rien n'est modifié.
 Lancement, depuis la racine du projet (là où se trouve le .env) :
 

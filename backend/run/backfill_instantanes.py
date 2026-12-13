@@ -144,7 +144,7 @@ if __name__ == "__main__":
             log_lignes.append(msg)
         except Exception as erreur:
             echecs += 1
-            msg = f"{jour.isoformat()} : EXCEPTION — {erreur}"
+            msg = f"{jour.isoformat()} : EXCEPTION - {erreur}"
             print(f"EXCEPTION : {erreur}")
             log_lignes.append(msg)
             if args.strict:

@@ -259,7 +259,7 @@ def _empiler(chemin: Path, nouveau: pd.DataFrame) -> None:
     Ajoute les lignes d'un depot a la fin du fichier d'historique.
 
     On n'ecrase jamais : on empile. La consolidation se fait a la LECTURE.
-    Cette separation est volontaire — elle rend toute erreur reversible,
+    Cette separation est volontaire - elle rend toute erreur reversible,
     puisque rien n'est jamais supprime.
     """
     ancien = _lire_csv(chemin)
@@ -411,7 +411,7 @@ def ingerer_classeur(source, nom_fichier: str, utilisateur: str | None = None,
         df, arrete = ds.extraire_cmp(classeur[nom_cmp])
         if date_arrete_forcee is not None:
             arrete = pd.Timestamp(date_arrete_forcee)
-        # AJOUTE (21/10/2026) : on ne verse que les cases qui ont une valeur,
+        # On ne verse que les cases qui ont une valeur,
         # exactement comme pour la LLD plus bas. Sinon une case vide du
         # fichier depose -- typiquement une formule (marges J- a Q-, totaux)
         # dont le resultat n'a pas ete enregistre parce que le fichier n'a

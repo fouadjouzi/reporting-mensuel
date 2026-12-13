@@ -58,7 +58,7 @@ import streamlit as st
 _ICI = Path(__file__).resolve().parent               # frontend/
 _RACINE_PROJET = _ICI.parent                          # racine du projet
 
-# CORRIGE le 27/08/2026 : frontend/ lui-meme n'etait JAMAIS ajoute
+# Frontend/ lui-meme n'etait JAMAIS ajoute
 # explicitement -- on comptait sur le comportement standard de Python qui
 # ajoute automatiquement le dossier du script lance. Mais Streamlit ne
 # garantit PAS ce meme comportement (son propre lanceur peut executer le
@@ -73,7 +73,7 @@ for _dossier in (str(_ICI), str(_RACINE_PROJET),
     if _dossier not in sys.path:
         sys.path.insert(0, _dossier)
 
-# AJOUTE le 17/10/2026 (v2) : le .env est lu ICI, avant tout import de la
+# Le .env est lu ICI, avant tout import de la
 # connexion. Les reglages de l'Active Directory (LDAP_...) et des tentatives
 # (LEASECO_LDAP_MAX_TENTATIVES...) sont lus par ces modules : charge plus tard,
 # le .env arrivait trop tard pour eux.
@@ -133,7 +133,7 @@ CHEMIN_DEFAUT = os.environ.get(
 # transmet rien) : on retombe alors sur le theme clair, qui reste le plus
 # sur pour une impression ou une projection en salle.
 #
-# CORRIGE le 18/10/2026 : le choix du theme est aussi ecrit dans l'adresse de
+# Le choix du theme est aussi ecrit dans l'adresse de
 # la page (?theme=clair / ?theme=sombre). Une actualisation (F5) cree une
 # session neuve, qui perdait le choix et revenait au theme du moment de la
 # connexion ; l'adresse, elle, est conservee par le navigateur au F5. On
@@ -156,7 +156,7 @@ def _memoriser_theme() -> None:
 _CHOIX_THEME = st.session_state.get("theme_choisi", "Automatique")
 
 if _CHOIX_THEME == "Automatique":
-    # CORRIGE le 29/08/2026, DEUXIEME PASSE : le premier correctif
+    # Le premier correctif
     # (memoriser puis retomber sur la derniere lecture reussie) ne
     # suffisait pas dans un cas precis, observe par le metier : le rerun
     # declenche juste apres une connexion reussie pouvait A NOUVEAU
@@ -201,7 +201,7 @@ SOMBRE = (THEME == "Sombre")
 # sur blanc devient presque noir sur un fond sombre. Chaque couleur a donc sa
 # variante, calibrée pour rester lisible sur son propre fond.
 
-# CHANGE le 17/10/2026 (v2) : couleurs alignees sur la charte LeaseCo,
+# Couleurs alignees sur la charte LeaseCo,
 # reprise de l'application LeaseCo Atlas -- bleu LeaseCo #015488, jaune LeaseCo #FCC101,
 # bleu acier #6083AD, creme #FFEDBF. Les NOMS des couleurs ne changent pas :
 # le reste du code (graphiques, cartes) n'a pas ete touche.
@@ -318,11 +318,11 @@ SURVOL        = P["SURVOL"]
 # En sombre : fond le plus fonce, champs plus clairs -> meme principe,
 #            applique dans l'autre sens.
 # --- Palette de la barre laterale --------------------------------------------
-# CHANGE le 17/10/2026 (v2) : comme dans LeaseCo Atlas, la barre laterale est en
+# Comme dans LeaseCo Atlas, la barre laterale est en
 # BLEU LeaseCo PLEIN avec du texte blanc en clair, et bleu nuit en sombre. Les
 # controles s'y detachent en s'eclaircissant d'un cran ; l'accent est le jaune.
 NAV = {
-    # CHANGE le 09/11/2026 (demande) : nouveau bleu, en degrade du bleu nuit
+    # Nouveau bleu, en degrade du bleu nuit
     # (haut) vers le bleu LeaseCo (bas), legerement translucide pour l'effet
     # verre ; champs et survols en voiles blancs plutot qu'en aplats.
     "FOND":       ("linear-gradient(180deg, rgba(5,14,27,.94) 0%, rgba(9,26,46,.92) 55%, rgba(12,36,64,.90) 100%)"
@@ -342,7 +342,7 @@ NAV = {
     "TAG_TEXTE":  "#FFFFFF",
 }
 
-# --- Effet verre (AJOUTE le 09/11/2026) ---------------------------------------
+# --- Effet verre --------------------------------------------------------------
 # Cartes, graphiques et onglets en « verre depoli » : fond translucide + flou
 # de ce qui est derriere (backdrop-filter, gere par Edge et Chrome). Le fond
 # de page porte de grands halos tres doux (bleu LeaseCo, jaune LeaseCo) : sans eux,
@@ -489,7 +489,7 @@ def icone(nom: str, taille: int = 22) -> str:
     )
 
 
-# --- Logo LeaseCo (v2) -------------------------------------------------------------
+# --- Logo LeaseCo ------------------------------------------------------------------
 # Le logo est integre dans la page (encodage base64) plutot que servi comme
 # fichier : il s'affiche donc meme si le service des fichiers statiques
 # n'est pas active. Lu une seule fois, puis garde en memoire.
@@ -521,7 +521,7 @@ def logo(taille: int) -> str:
 
 st.markdown(f"""
 <style>
-  /* CORRIGE le 29/08/2026 : sans cette declaration, certains navigateurs
+  /* Sans cette declaration, certains navigateurs
      (Edge, Chrome) appliquent LEUR PROPRE rendu sombre automatique aux
      champs de formulaire quand l'OS/navigateur est en mode sombre --
      meme si notre CSS gere deja tout explicitement. Resultat observe :
@@ -556,7 +556,7 @@ st.markdown(f"""
      juste en dessous, plutot que de laisser un espace qui le ferait
      paraitre comme une section separee. */
   .barre-deconnexion {{ margin-bottom: -10px; }}
-  /* CORRIGE le 29/08/2026 : plus de st.columns() cote Python pour pousser
+  /* Plus de st.columns() cote Python pour pousser
      ce bouton a droite (ca reservait une large colonne invisible, donc un
      grand vide horizontal avant le bouton). ".stButton" est par defaut un
      bloc qui prend toute la largeur disponible -- "width: fit-content"
@@ -634,7 +634,7 @@ st.markdown(f"""
   /* --- Onglets ------------------------------------------------------------ */
   /* POINT CRITIQUE. Le libellé d'un onglet n'est pas un texte direct : il est
      enveloppé dans un <p> auquel Streamlit applique SA propre couleur de
-     thème. Colorer le bouton ne suffit donc pas — le <p> gardait la couleur
+     thème. Colorer le bouton ne suffit donc pas - le <p> gardait la couleur
      héritée du navigateur, et les onglets devenaient invisibles quand le
      poste était en mode sombre et le tableau de bord en clair.
      On cible donc explicitement le texte interne. */
@@ -662,7 +662,7 @@ st.markdown(f"""
   }}
   /* Survol plus marque qu'avant (fond + texte + legere ombre, pas juste
      le texte) -- demande du metier : les onglets ne paraissaient pas
-     assez cliquables. NOUVEAU (29/08/2026) : [role="tab"] ajoute en
+     assez cliquables. [role="tab"] ajoute en
      parallele de data-baseweb, au cas ou ce widget aurait lui aussi
      migre vers React Aria (voir la note sur les listes deroulantes,
      meme phenomene constate sur Streamlit 1.60). */
@@ -842,7 +842,7 @@ st.markdown(f"""
       box-shadow: 0 1px 6px rgba(0,0,0,.12);
   }}
 
-  /* --- NOUVEAU (29/08/2026) : Streamlit 1.60 a migre st.selectbox de
+  /* --- Streamlit 1.60 a migre st.selectbox de
      BaseWeb vers React Aria -- l'attribut data-baseweb="select" n'existe
      PLUS sur ce widget dans cette version, d'ou l'echec de toutes les
      regles ci-dessus pour lui (elles restent utiles pour d'autres widgets,
@@ -916,7 +916,7 @@ st.markdown(f"""
       background: transparent !important; color: {TEXTE} !important;
       cursor: pointer !important;
   }}
-  /* AJOUTE le 09/11/2026 : la liste elle-meme (et la ligne « Select all »
+  /* La liste elle-meme (et la ligne « Select all »
      des choix multiples) prenait le fond du theme Streamlit -- blanc quand
      le theme sombre est choisi dans l'application -- avec un texte clair :
      illisible (ecran des acces, « Rôle(s) à donner »). */
@@ -940,7 +940,7 @@ st.markdown(f"""
   [role="option"][data-focused="true"] * {{
       color: {TEXTE_FORT} !important;
   }}
-  /* NOUVEAU (29/08/2026) : le popup React Aria (voir la note plus haut sur
+  /* Le popup React Aria (voir la note plus haut sur
      input[role="combobox"]) semble se rendre en dehors de toute classe
      BaseWeb -- [role="listbox"]/[role="option"] ci-dessus couvrent deja
      ce cas puisqu'ils ne restreignent plus la balise. On force en plus un
@@ -974,7 +974,7 @@ st.markdown(f"""
       border-color: {JAUNE} !important; color: {TEXTE_FORT} !important;
       background: {SURVOL} !important;
   }}
-  /* CHANGE le 17/10/2026 (v2, charte LeaseCo Atlas) : bouton principal en BLEU
+  /* Bouton principal en BLEU
      LeaseCo, boutons de telechargement en JAUNE LeaseCo avec texte bleu nuit. */
   .stButton > button[kind="primary"],
   .stFormSubmitButton > button[kind="primary"],
@@ -1117,7 +1117,7 @@ st.markdown(f"""
                    margin-bottom: 4px; }}
   .encart-texte {{ font-size: .82rem; color: {TEXTE_DOUX}; line-height: 1.55; }}
 
-  /* --- Écran de connexion (v2, charte LeaseCo Atlas) --------------------------
+  /* --- Écran de connexion (charte LeaseCo Atlas) --------------------------------
      Grand logo et nom de l'application, puis une carte blanche de 420 px
      au plus, bordee, avec un liseré jaune LeaseCo en haut. */
   .connexion-tete {{ max-width: 420px; margin: 7vh auto 1.2rem; }}
@@ -1266,7 +1266,7 @@ st.markdown(f"""
                     margin-top: 2px; line-height: 1.4; }}
 
   /* ==========================================================================
-     CHARTE LeaseCo (v2, 17/10/2026) -- reprise de l'application LeaseCo Atlas
+     CHARTE LeaseCo -- reprise de l'application LeaseCo Atlas
      ==========================================================================
      Polices auto-hebergees (frontend/static/fonts, declarees dans
      .streamlit/config.toml) : aucun appel a Internet.
@@ -1671,7 +1671,7 @@ def titre_section(texte: str, icone_nom: str = "banque", note: str = "",
     'fraicheur' est la cle du bloc (par exemple "CMP Ressources", "LLD").
     Quand elle est fournie, un badge indique a quelle date la donnee
     affichee se rapporte. Sans ce badge, un lecteur qui voit deux chiffres
-    cote a cote suppose naturellement qu'ils sont arretes au meme jour —
+    cote a cote suppose naturellement qu'ils sont arretes au meme jour -
     ce qui est faux des que le CMP est en retard d'un mois sur
     l'instantane quotidien.
     """
@@ -1698,7 +1698,7 @@ def afficher(fig: go.Figure) -> None:
     """
     Affiche un graphique en pleine largeur.
 
-    CHANGE le 09/11/2026 : width="stretch" seul (ancien parametre
+    Width="stretch" seul (ancien parametre
     use_container_width retire de Streamlit ; version figee a 1.60 dans
     requirements.txt, qui accepte width).
     """
@@ -1735,7 +1735,7 @@ def bloc_donnees(df: pd.DataFrame, nom: str, cle: str) -> None:
     """
     if df is None or df.empty:
         return
-    with st.expander(f"Données détaillées — {nom}", expanded=False):
+    with st.expander(f"Données détaillées - {nom}", expanded=False):
         afficher_table(df)
         col1, col2 = st.columns([1, 1])
         col1.download_button(
@@ -1761,7 +1761,7 @@ def styler(fig: go.Figure, hauteur: int = 380, titre_y: str = "",
     de chaleur ne savent pas repondre en mode "x unified" et y affichent la
     mention 'undefined'. Comme styler() est appele APRES la construction du
     graphique, ecraser ce reglage revenait a annuler tous les choix faits en
-    amont — c'etait la cause des 'undefined' dans les infobulles.
+    amont - c'etait la cause des 'undefined' dans les infobulles.
     """
     # --- Correction des infobulles "undefined" -------------------------------
     #
@@ -1865,7 +1865,7 @@ def styler(fig: go.Figure, hauteur: int = 380, titre_y: str = "",
         margin=dict(l=10, r=10, t=34 if _titre_existant else 14, b=10),
         # Les fonds et les textes suivent le theme : c'est ici, et nulle part
         # ailleurs, que les 50 graphiques basculent en sombre.
-        # CHANGE le 09/11/2026 : fonds transparents, le cadre en verre
+        # Fonds transparents, le cadre en verre
         # (voir VERRE) apparait derriere le graphique.
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
@@ -1921,7 +1921,7 @@ def graphe_vide(message: str = "Aucune donnée pour cette sélection") -> None:
 # ==============================================================================
 # 5 bis. SESSIONS PERSISTANTES (survivent a un F5 et a un redemarrage serveur)
 # ==============================================================================
-# AJOUTE le 29/08/2026 : jusqu'ici, la connexion ne vivait QUE dans
+# Jusqu'ici, la connexion ne vivait QUE dans
 # st.session_state -- qui ne survit ni a un rechargement de page (F5,
 # nouvelle connexion WebSocket = nouvelle session vide), ni evidemment a
 # un redemarrage du serveur Streamlit (la memoire du processus est
@@ -2047,7 +2047,7 @@ def ecran_connexion() -> None:
     monte plus tard, seule cette fonction disparait : le reste du code lit
     st.session_state["utilisateur"] et ne sait pas d'ou il vient.
     """
-    # CHANGE le 17/10/2026 (v2) : ecran aux couleurs de LeaseCo Atlas (logo,
+    # Ecran aux couleurs de LeaseCo Atlas (logo,
     # carte a liseré jaune) et connexion par mot de passe Windows quand
     # l'Active Directory est actif. La verification se fait dans une fonction
     # appelee AU CLIC (_se_connecter) : le mot de passe est retire de la
@@ -2057,7 +2057,7 @@ def ecran_connexion() -> None:
     <div class="connexion-tete">
       <div class="marque">{logo(64)}
         <div><div class="marque-titre">LeaseCo One</div>
-        <div class="marque-sous">Voir clair, décider juste.</div></div>
+        <div class="marque-sous">Reporting mensuel</div></div>
       </div>
     </div>""", unsafe_allow_html=True)
 
@@ -2093,7 +2093,7 @@ def ecran_connexion() -> None:
 
     st.markdown("""
     <div class="connexion-pied">
-      Direction des Systèmes d'Information — LeaseCo
+      Direction des Systèmes d'Information - LeaseCo
     </div>""", unsafe_allow_html=True)
 
     st.stop()
@@ -2150,7 +2150,7 @@ if not AUTHENTIFICATION:
     # meme forme que celui produit par auth_ldap.authentifier(), pour que le
     # reste du code ne voie aucune difference.
     st.session_state["utilisateur"] = {
-        "login": "local", "nom": "Mode sans authentification", "mail": "",
+        "login": "local", "nom": "Utilisateur local", "mail": "",
         "groupes": [], "roles": ["ADMIN"],
         "droits": auth_config.droits_de(["ADMIN"]),
         "source": "desactivee",
@@ -2160,13 +2160,13 @@ if not AUTHENTIFICATION:
 if "utilisateur" not in st.session_state:
     ecran_connexion()
 
-# --- Droits relus a chaque clic (v2) ------------------------------------------
-# AJOUTE le 17/10/2026 : les roles ne sont plus figes au moment de la
+# --- Droits relus a chaque clic -----------------------------------------------
+# Les roles ne sont plus figes au moment de la
 # connexion. Ils sont relus a chaque reaffichage dans la liste des acces :
 # un acces retire ou suspendu par l'administrateur s'applique tout de suite,
 # meme a une personne deja connectee (et meme via un lien ?s= conserve).
 _utilisateur_a_jour = auth_ldap.relire_droits(st.session_state["utilisateur"])
-# AJOUTE le 18/10/2026 : une session fermee par l'administrateur (onglet
+# Une session fermee par l'administrateur (onglet
 # Administration > Sessions en cours) est traitee comme un acces retire.
 _session_fermee = auth_ldap.session_fermee(st.session_state.get("_jeton_session"))
 if _session_fermee:
@@ -2228,7 +2228,7 @@ def charger(chemin: str, signature: float) -> ds.ReportingData:
 
 def _signature_sources(date_cible) -> tuple:
     """
-    AJOUTE le 09/11/2026. Empreinte des fichiers lus pour une date : la
+    La
     photo du jour et les classeurs mensuels (pour le N-1), avec leur date de
     modification. Si un fichier change (depot, regeneration, fin de mois),
     l'empreinte change et le dashboard relit les fichiers ; sinon il reprend
@@ -2250,7 +2250,7 @@ def _signature_sources(date_cible) -> tuple:
 @st.cache_data(show_spinner="Chargement du reporting…", max_entries=24)
 def _charger_pour_date(date_cible, signature: tuple) -> ds.ReportingData:
     """
-    AJOUTE le 09/11/2026. Meme chargement qu'avant (photo du jour + N-1
+    Meme chargement qu'avant (photo du jour + N-1
     depuis l'archive + colonnes derivees), mais en cache : 'signature' ne
     sert qu'a la cle de cache (voir _signature_sources).
     """
@@ -2352,7 +2352,7 @@ def jj_mm_aaaa(valeur) -> str:
 # ==============================================================================
 
 with st.sidebar:
-    # CHANGE le 17/10/2026 (v2) : en-tete de LeaseCo repoting -- logo, nom de
+    # En-tete de LeaseCo repoting -- logo, nom de
     # l'application en Archivo etroit, ligne jaune LeaseCo dessous.
     st.markdown(
         f'<div class="marque">{logo(46)}<div>'
@@ -2364,15 +2364,13 @@ with st.sidebar:
     # Affichee en permanence et non repliee : savoir sous quelle identite on
     # consulte evite les malentendus quand plusieurs personnes se relaient sur
     # un meme poste, ce qui est frequent en agence.
-    st.markdown(
-        f'<div class="identite" style="margin-top:12px;">'
-        f'<div class="identite-nom">{UTILISATEUR["nom"]}</div>'
-        f'<div class="identite-role">'
-        f'{auth_config.libelle_roles(UTILISATEUR["roles"])}</div>'
-        f'</div>', unsafe_allow_html=True)
-
-    if UTILISATEUR.get("source") == "desactivee":
-        st.warning("Authentification désactivée. Tous les droits sont ouverts.")
+    if UTILISATEUR.get("source") != "desactivee":
+        st.markdown(
+            f'<div class="identite" style="margin-top:12px;">'
+            f'<div class="identite-nom">{UTILISATEUR["nom"]}</div>'
+            f'<div class="identite-role">'
+            f'{auth_config.libelle_roles(UTILISATEUR["roles"])}</div>'
+            f'</div>', unsafe_allow_html=True)
 
     # Bouton de déconnexion : déplacé en haut à droite de la page
     # principale (voir juste avant le bandeau d'en-tête) -- convention la
@@ -2391,7 +2389,7 @@ with st.sidebar:
     # uniquement) se recoupent proprement. Voir est_fin_de_mois_clos().
     st.markdown("### Date du reporting")
 
-    # CORRIGE le 26/08/2026 : remplace st.date_input (calendrier natif) par
+    # Remplace st.date_input (calendrier natif) par
     # deux listes deroulantes -- le calendrier natif de Streamlit n'est pas
     # traduit en francais (limite confirmee de la bibliotheque, version
     # installee ici : 1.60.0, anterieure au correctif fusionne le 12/08/2026
@@ -2406,7 +2404,7 @@ with st.sidebar:
     _aujourdhui = date.today()
     _annee_courante = _aujourdhui.year
 
-    # CHANGE le 26/08/2026 : par defaut, le dashboard ouvre desormais sur
+    # Par defaut, le dashboard ouvre desormais sur
     # le DERNIER REPORTING MENSUEL ARCHIVE (mois deja clos, donnees
     # completes et N-1 disponible), plutot que sur la date du jour --
     # qui peut n'avoir qu'un instantane partiel ou vide (ex. base de
@@ -2427,7 +2425,7 @@ with st.sidebar:
         index=_defaut_mois - 1, label_visibility="collapsed",
         key="mois_reporting_choisi")
 
-    # CHANGE le 29/08/2026 : retrait du selecteur "Jour" -- le metier ne
+    # Retrait du selecteur "Jour" -- le metier ne
     # doit plus choisir un jour precis dans le mois, uniquement le mois.
     # Le jour est desormais calcule automatiquement : le dernier jour
     # calendaire du mois choisi, SAUF si ce mois est le mois EN COURS
@@ -2440,7 +2438,7 @@ with st.sidebar:
 
     date_choisie = date(_annee_courante, mois_choisi, jour_choisi)
 
-    # CHANGE le 09/11/2026 (lenteur) : ce chargement etait refait a CHAQUE
+    # Ce chargement etait refait a CHAQUE
     # clic (photo du jour + archive N-1 relue par openpyxl : ~1,5 s a chaque
     # fois). Il est maintenant garde en memoire tant que les fichiers ne
     # changent pas (voir _charger_pour_date et _signature_sources).
@@ -2454,7 +2452,7 @@ with st.sidebar:
     N1_DISPONIBLE = META.get("comparaison_n1_disponible", False)
     date_reelle = META.get("date_reporting_reelle") or date_choisie
 
-    # CHANGE le 26/08/2026 : plus de repli sur un autre jour -- une date
+    # Plus de repli sur un autre jour -- une date
     # sans instantane s'arrete ici, avec un message clair, plutot que de
     # continuer a afficher tous les onglets vides section par section.
     if AUCUNE_DONNEE:
@@ -2469,8 +2467,8 @@ with st.sidebar:
         st.success("Fin de mois clos : comparatif " + str(ANNEE_N1) + " disponible.")
     else:
         st.caption(
-            f"Comparatif {ANNEE_N1} indisponible pour cette date — "
-            f"réservé au dernier jour d'un mois déjà clos.")
+            f"Comparatif {ANNEE_N1} disponible uniquement au dernier jour "
+            f"d'un mois clos.")
 
     # --- Perimetre ------------------------------------------------------------
     st.markdown("### Périmètre")
@@ -2518,9 +2516,7 @@ with st.sidebar:
     st.markdown("### Affichage")
     comparer_n1 = st.toggle(
         f"Comparer à {ANNEE_N1}", value=N1_DISPONIBLE, disabled=not N1_DISPONIBLE,
-        help="Activable uniquement quand la date choisie est le dernier "
-             "jour d'un mois clos — c'est la seule où l'an dernier est "
-             "connu avec la même granularité.")
+        help="Uniquement au dernier jour d'un mois clos.")
     montrer_tables = st.toggle("Tableaux sous les graphiques", value=False,
                                help="Les tableaux restent accessibles par "
                                     "l'onglet « Données » et par export.")
@@ -2687,7 +2683,7 @@ def valeur_mois(df: pd.DataFrame, colonne: str, mois: int | None = None):
 # au bandeau plutot que de laisser un espace entre les deux.
 # Le bandeau ci-dessous est du HTML pur (st.markdown) : un vrai bouton
 # Streamlit ne peut pas y etre injecte directement, d'ou ce petit "en-tete"
-# separe juste au-dessus. CORRIGE le 29/08/2026 : plus de st.columns()
+# separe juste au-dessus. Plus de st.columns()
 # pour le pousser a droite (ca reservait une large colonne invisible,
 # donc un grand vide horizontal) -- l'alignement a droite se fait
 # desormais uniquement en CSS (margin-left: auto sur un bloc de largeur
@@ -2767,13 +2763,13 @@ def acces_refuse() -> None:
         f"Adressez-vous à la DSI si vous avez besoin de cette information.")
 
 
-# AJOUTE le 18/10/2026 : onglet « Administration », en DERNIERE position.
+# Onglet « Administration », en DERNIERE position.
 # Contrairement aux autres onglets, il n'est meme pas affiche aux personnes
 # qui n'y ont pas droit (droits "administrer" ou "voir_audit" dans
 # auth_config.py) : il n'a rien a montrer au metier.
 ONGLET_ADMIN = DROITS.get("administrer", False) or DROITS.get("voir_audit", False)
 
-# CHANGE le 09/11/2026 (lenteur) : avant, CHAQUE clic recalculait les 12
+# Avant, CHAQUE clic recalculait les 12
 # onglets (une cinquantaine de graphiques), meme invisibles. Avec
 # on_change="rerun", Streamlit ne calcule que l'onglet ouvert : changer
 # d'onglet relance la page, et chaque bloc ci-dessous commence par
@@ -2788,7 +2784,7 @@ def _onglet_ouvert(numero: int) -> bool:
 
 
 # ==============================================================================
-# ONGLET 1 — VUE D'ENSEMBLE
+# ONGLET 1 - VUE D'ENSEMBLE
 # ==============================================================================
 with onglets[0]:
     if _onglet_ouvert(0):
@@ -2927,12 +2923,12 @@ with onglets[0]:
             colg, cold = st.columns([1, 1], gap="medium")
 
             with colg:
-                # CHANGE le 30/08/2026, a la demande du metier : ce graphique ne
+                # Ce graphique ne
                 # montrait que les Approbations decomposees par produit. Le metier
                 # veut desormais voir Approbations ET Mises en force ensemble,
                 # chacune en N-1 et N -- un graphique en barres groupees convient
                 # mieux qu'une cascade pour ce type de comparaison a deux blocs.
-                titre_section("Approbations et Mises en force — N-1 vs N", "balance",
+                titre_section("Approbations et Mises en force - N-1 vs N", "balance",
                               f"Comparaison {ANNEE_N1} / {ANNEE_N}, cumulé depuis janvier, "
                               f"périmètre {ds.libelle(perimetre)}.")
                 appro_n, appro_n1 = cumul_bloc(perimetre, "Approbations")
@@ -2956,7 +2952,7 @@ with onglets[0]:
                     graphe_vide()
                 else:
                     total_risque = porte_per["risque_total"].sum()
-                    # CHANGE le 30/08/2026 : le pourcentage de "Write off" (une part
+                    # Le pourcentage de "Write off" (une part
                     # generalement minuscule) encombrait le graphique a la demande du
                     # metier -- on passe d'un texte automatique ("percent") a un
                     # texte manuel par part, vide pour Write off specifiquement, tout
@@ -2971,7 +2967,7 @@ with onglets[0]:
                         marker=dict(colors=[COULEUR_RISQUE.get(c, ARDOISE)
                                             for c in porte_per["categorie"]],
                                     line=dict(color=SURFACE, width=2)),
-                        # CHANGE le 30/08/2026 : "textinfo=percent" seul, avec le texte
+                        # "textinfo=percent" seul, avec le texte
                         # A L'INTERIEUR de chaque part, faisait disparaitre silencieusement
                         # le pourcentage des petites parts (Contentieux notamment) -- Plotly
                         # omet le texte quand la part est trop fine pour qu'il y tienne. En
@@ -2979,7 +2975,7 @@ with onglets[0]:
                         # les plus fines restent lisibles.
                         text=textes_parts, textinfo="text", textposition="outside",
                         textfont=dict(size=11, color=TEXTE_FORT),
-                        hovertemplate="%{label}<br>%{value:,.0f} KDA — %{percent}<extra></extra>",
+                        hovertemplate="%{label}<br>%{value:,.0f} KDA - %{percent}<extra></extra>",
                     ))
                     fig.add_annotation(text=f"<b>{pct(part_saine, 1)}</b><br>"
                                             f"<span style='font-size:10px'>sain</span>",
@@ -2993,12 +2989,11 @@ with onglets[0]:
             # ---- Positionnement des agences -----------------------------------------
             if perimetre == ds.PERIMETRE_GLOBAL:
                 titre_section("Positionnement des agences", "banque",
-                              "Chaque bulle est une agence, positionnée selon 3 indicateurs "
-                              "distincts — le détail de chacun est expliqué juste en dessous.")
+                              "Une bulle par agence.")
 
                 pts = []
                 for ag in agences_comparees:
-                    # CHANGE le 30/08/2026, a la demande du metier : la variation
+                    # La variation
                     # horizontale se base desormais sur les Mises en force, pas les
                     # Approbations.
                     n, n1 = cumul_bloc(ag, "Mises en force")
@@ -3028,54 +3023,31 @@ with onglets[0]:
                                                              font=dict(size=10)),
                                                   tickformat=".0%", thickness=12, len=.7)),
                         customdata=np.stack([dfp["encours"], dfp["mef"]], axis=-1),
-                        hovertemplate=("<b>%{text}</b><br>① Variation mises en force : %{x:.1%}"
-                                       "<br>② Ratio recouvrement : %{y:.1%}"
-                                       "<br>③ Encours : %{customdata[0]:,.0f} KDA"
+                        hovertemplate=("<b>%{text}</b><br>Variation mises en force : %{x:.1%}"
+                                       "<br>Ratio recouvrement : %{y:.1%}"
+                                       "<br>Encours : %{customdata[0]:,.0f} KDA"
                                        "<br>Mises en force : %{customdata[1]:,.0f} KDA<extra></extra>"),
                     ))
                     fig.add_vline(x=0, line=dict(color=ARDOISE, width=1, dash="dot"))
                     fig.add_hline(y=1, line=dict(color=ARDOISE, width=1, dash="dot"))
                     fig.update_xaxes(tickformat=".0%",
-                                     title=dict(text="① Variation des mises en force N / N-1"))
+                                     title=dict(text="Variation des mises en force N / N-1"))
                     fig.update_yaxes(tickformat=".0%",
-                                     title=dict(text="② Ratio de recouvrement cumulé"))
+                                     title=dict(text="Ratio de recouvrement cumulé"))
                     fig.update_layout(hovermode="closest")
                     afficher(styler(fig, 470, legende=False))
-                    # AJOUTE le 30/08/2026 : le metier n'arrivait pas a deviner ce que
-                    # chaque axe representait a partir de la seule legende courte du
-                    # titre -- explication numerotee, visible par defaut (pas cachee
-                    # dans un menu depliant), avec les VRAIS calculs en clair.
-                    st.markdown(f"""
-                <div style="background:{SURFACE_2}; border:1px solid {BORDURE};
-                            border-radius:6px; padding:12px 16px; margin-top:-6px;
-                            font-size:.82rem; color:{TEXTE_DOUX}; line-height:1.7;">
-                <b style="color:{TEXTE_FORT};">Comment lire ce graphique :</b><br>
-                <b>① Horizontal — Dynamique commerciale</b> : évolution des
-                Mises en force de l'agence par rapport à l'an dernier, cumulée
-                depuis janvier. À droite du trait pointillé vertical = plus de
-                dossiers mis en force qu'il y a un an.<br>
-                <b>② Vertical — Performance de recouvrement</b> : part de ce qui a
-                été facturé et qui a été réellement encaissé, cumulé depuis
-                janvier (encaissements ÷ facturation). Au-dessus du trait
-                pointillé horizontal (100%) = l'agence encaisse plus qu'elle ne
-                facture sur la période.<br>
-                <b>③ Taille de la bulle — Encours productif</b> du mois en cours :
-                plus la bulle est grosse, plus l'agence pèse en volume
-                financier.<br>
-                <b>Couleur</b> : reprend l'indicateur ① (rouge = en baisse,
-                vert = en hausse), pour le voir d'un coup d'œil en plus de la
-                position.<br>
-                <b>Zone en haut à droite ("zone de performance")</b> : agences qui
-                développent leur activité commerciale <i>et</i> qui recouvrent
-                plus qu'elles ne facturent, les deux en même temps.
-                </div>
-                """, unsafe_allow_html=True)
+                    st.caption(
+                        "Axe horizontal : variation des mises en force par rapport à l'an "
+                        "dernier, cumul depuis janvier. Axe vertical : encaissements / "
+                        "facturation, cumul depuis janvier (au-dessus de 100 %, l'agence "
+                        "encaisse plus qu'elle ne facture). Taille : encours productif du "
+                        "mois. Couleur : variation des mises en force.")
                     if montrer_tables:
                         bloc_donnees(dfp, "Positionnement des agences", "positionnement")
 
 
 # ==============================================================================
-# ONGLET 2 — APPROBATIONS
+# ONGLET 2 - APPROBATIONS
 # ==============================================================================
 with onglets[1]:
     if _onglet_ouvert(1):
@@ -3129,7 +3101,7 @@ with onglets[1]:
                                                       tickformat=".0%", showgrid=False,
                                                       zeroline=True, zerolinecolor="#C7D0DA"))
                     fig.update_layout(barmode="group",
-                                      title=f"Approbations — évolution {granularite.lower()}")
+                                      title=f"Approbations - évolution {granularite.lower()}")
                     afficher(styler(fig, 400, "KDA"))
                     if montrer_tables:
                         bloc_donnees(agg[["periode", "valeur_n", "valeur_n1"]]
@@ -3139,7 +3111,7 @@ with onglets[1]:
                                      "Approbations", "appro_evolution")
 
                 # --- Mix produits ----------------------------------------------------
-                # CHANGE le 30/08/2026, a la demande du metier : "Composition par
+                # "Composition par
                 # famille de produits" (aires empilees) retiree, jugee redondante
                 # avec d'autres vues du produit. "Poids relatif au mois arrete"
                 # prend desormais toute la largeur a la place.
@@ -3152,7 +3124,7 @@ with onglets[1]:
                     graphe_vide()
                 else:
                     total_part = part["valeur_n"].sum()
-                    # AJOUTE le 30/08/2026 : le pourcentage de chaque produit dans le
+                    # Le pourcentage de chaque produit dans le
                     # total du mois, en plus du montant brut deja affiche.
                     fig = go.Figure(go.Bar(
                         x=part["valeur_n"], y=[p.replace("Leasing ", "") for p in part["produit"]],
@@ -3176,7 +3148,7 @@ with onglets[1]:
                         lignes.append({"agence": ds.libelle(ag), "n": n, "n1": n1,
                                        "var": ds.variation(n, n1)})
                     dfa = pd.DataFrame(lignes).sort_values("n")
-                    # CORRIGE le 30/08/2026 : les points N-1 etaient conditionnes
+                    # Les points N-1 etaient conditionnes
                     # par "comparer_n1" (le bouton) -- desormais bases sur la
                     # presence reelle de la donnee, comme pour Encours par agence.
                     n1_disponible = dfa["n1"].notna().any()
@@ -3192,16 +3164,16 @@ with onglets[1]:
                                         name=str(ANNEE_N1),
                                         marker=dict(size=11, color=BLEU_CLAIR,
                                                     line=dict(color=SURFACE, width=1.5)),
-                                        hovertemplate="%{y} — %{x:,.0f} KDA<extra>"
+                                        hovertemplate="%{y} - %{x:,.0f} KDA<extra>"
                                                       + str(ANNEE_N1) + "</extra>")
                     fig.add_scatter(x=dfa["n"], y=dfa["agence"], mode="markers",
                                     name=str(ANNEE_N),
                                     marker=dict(size=13, color=BLEU_NUIT,
                                                 line=dict(color=SURFACE, width=1.5)),
-                                    hovertemplate="%{y} — %{x:,.0f} KDA<extra>"
+                                    hovertemplate="%{y} - %{x:,.0f} KDA<extra>"
                                                   + str(ANNEE_N) + "</extra>")
                     if n1_disponible:
-                        # CORRIGE le 30/08/2026 : meme correctif que Encours par
+                        # Meme correctif que Encours par
                         # agence -- le pourcentage se colle desormais au point le
                         # PLUS A DROITE (max des deux valeurs), pas toujours au
                         # point N, pour rester lisible meme quand N < N-1.
@@ -3237,7 +3209,7 @@ with onglets[1]:
                             z=grille.values,
                             x=[ds.MOIS_COURT[m - 1] for m in grille.columns],
                             y=[p.replace("Leasing ", "") for p in grille.index],
-                            # CHANGE le 09/11/2026 : le centre (0 %) etait la
+                            # Le centre (0 %) etait la
                             # couleur de fond des cartes -- en theme sombre, les
                             # cases proches de 0 disparaissaient. Centre gris
                             # ardoise bien visible, et un liseré entre les cases.
@@ -3248,7 +3220,7 @@ with onglets[1]:
                             text=[[pct(v, 0, True) if not _est_vide(v) else ""
                                    for v in ligne] for ligne in grille.values],
                             texttemplate="%{text}", textfont=dict(size=10.5),
-                            hovertemplate="%{y} — %{x} : %{z:.1%}<extra></extra>",
+                            hovertemplate="%{y} - %{x} : %{z:.1%}<extra></extra>",
                             colorbar=dict(tickformat=".0%", thickness=12, len=.85),
                         ))
                         fig.update_layout(hovermode="closest")
@@ -3256,7 +3228,7 @@ with onglets[1]:
 
 
 # ==============================================================================
-# ONGLET 3 — MISES EN FORCE
+# ONGLET 3 - MISES EN FORCE
 # ==============================================================================
 with onglets[2]:
     if _onglet_ouvert(2):
@@ -3292,7 +3264,7 @@ with onglets[2]:
                 if agg.empty:
                     graphe_vide()
                 else:
-                    # AJOUTE le 29/09/2026 : la ligne pointillee "Variation N/N-1"
+                    # La ligne pointillee "Variation N/N-1"
                     # existait deja sur le graphe Approbations (juste au-dessus,
                     # onglet precedent) mais avait ete oubliee ici -- signale par
                     # le metier. Meme logique, transposee : difference relative
@@ -3314,11 +3286,11 @@ with onglets[2]:
                                                       tickformat=".0%", showgrid=False,
                                                       zeroline=True, zerolinecolor="#C7D0DA"))
                     fig.update_layout(barmode="group",
-                                      title=f"Mises en force — évolution {granularite.lower()}")
+                                      title=f"Mises en force - évolution {granularite.lower()}")
                     afficher(styler(fig, 400, "KDA"))
 
                 # --- Taux de transformation -------------------------------------------
-                # CHANGE le 30/08/2026, a la demande du metier : "De l'approbation a
+                # "De l'approbation a
                 # la mise en force" (entonnoir) retire. "Taux de transformation
                 # mensuel" prend desormais toute la largeur a la place.
                 titre_section("Taux de transformation mensuel", "courbe",
@@ -3355,7 +3327,7 @@ with onglets[2]:
                 if actif("Taux (%) des contrats mis en force"):
                     titre_section("Taux (%) des contrats mis en force", "monnaie",
                                   "Taux moyen appliqué aux contrats mis en force. "
-                                  "L'écart N/N-1 se lit en points, jamais en pourcentage.")
+                                  "Écart N/N-1 en points.")
                     tmef = com_per_f[(com_per_f["bloc"] == "Taux MEF")
                                      & (com_per_f["produit"].isin(produits + ["Global"]))]
                     if tmef.empty or tmef["valeur_n"].isna().all():
@@ -3381,14 +3353,14 @@ with onglets[2]:
                         fig.update_yaxes(ticksuffix=" %")
                         afficher(styler(fig, 380, "Taux appliqué (%)"))
 
-                        # CHANGE le 30/08/2026 : graphique "Ecart de taux en points"
+                        # Graphique "Ecart de taux en points"
                         # retire a la demande du metier.
                         if montrer_tables:
                             bloc_donnees(tmef, "Taux des contrats mis en force", "taux_mef")
 
 
 # ==============================================================================
-# ONGLET 4 — STOCK & ENCOURS
+# ONGLET 4 - STOCK & ENCOURS
 # ==============================================================================
 with onglets[3]:
     if _onglet_ouvert(3):
@@ -3527,14 +3499,14 @@ with onglets[3]:
                         ea["libelle"] = ea["agence"].map(ds.libelle)
                         ea["var"] = ds.variation(ea["encours_n"], ea["encours_n1"])
                         ea = ea.sort_values("encours_n", ascending=True)
-                        # CHANGE le 30/08/2026, a la demande du metier : les barres
+                        # Les barres
                         # groupees (une N-1 + une N par agence, 28 barres au total)
                         # etaient jugees trop denses visuellement. Remplace par un
                         # graphique "en halteres" : un point par annee, relie par un
                         # trait -- meme information (les deux valeurs, l'ecart entre
                         # elles), beaucoup moins charge a l'œil sur autant d'agences.
                         #
-                        # CORRIGE le 30/08/2026 : la ligne et les points N-1
+                        # La ligne et les points N-1
                         # etaient conditionnes par "comparer_n1" (le bouton, actif
                         # seulement sur un dernier jour de mois deja clos) -- alors
                         # que la donnee encours_n1 peut tres bien exister en dehors
@@ -3543,7 +3515,7 @@ with onglets[3]:
                         n1_disponible = ea["encours_n1"].notna().any()
                         fig = go.Figure()
                         if n1_disponible:
-                            # CORRIGE le 30/08/2026 : un seul trace gris clair pour
+                            # Un seul trace gris clair pour
                             # tous les segments -- se fondait dans le fond/les
                             # grilles du graphique, rendant la ligne quasi invisible
                             # (contrairement a "Classement des agences", qui colore
@@ -3560,16 +3532,16 @@ with onglets[3]:
                                             name=str(ANNEE_N1),
                                             marker=dict(size=11, color=BLEU_CLAIR,
                                                        line=dict(color=SURFACE, width=1)),
-                                            hovertemplate="%{y} — " + str(ANNEE_N1) +
+                                            hovertemplate="%{y} - " + str(ANNEE_N1) +
                                                          " : %{x:,.0f} KDA<extra></extra>")
                         fig.add_scatter(x=ea["encours_n"], y=ea["libelle"], mode="markers",
                                         name=str(ANNEE_N),
                                         marker=dict(size=13, color=BLEU_NUIT,
                                                    line=dict(color=SURFACE, width=1)),
-                                        hovertemplate="%{y} — " + str(ANNEE_N) +
+                                        hovertemplate="%{y} - " + str(ANNEE_N) +
                                                      " : %{x:,.0f} KDA<extra></extra>")
                         if n1_disponible:
-                            # CORRIGE le 30/08/2026 : le pourcentage etait toujours
+                            # Le pourcentage etait toujours
                             # colle au point N -- illisible quand N < N-1 (le point N
                             # se retrouve alors A GAUCHE du point N-1, et le texte
                             # "a droite du point N" tombe au milieu des deux, pas
@@ -3592,7 +3564,7 @@ with onglets[3]:
 
 
 # ==============================================================================
-# ONGLET 5 — RECOUVREMENT
+# ONGLET 5 - RECOUVREMENT
 # ==============================================================================
 with onglets[4]:
     if _onglet_ouvert(4):
@@ -3721,9 +3693,7 @@ with onglets[4]:
             # ---- Recouvrement contentieux -------------------------------------------
             if actif("Recouvrement contentieux"):
                 titre_section("Recouvrement contentieux", "alerte",
-                              "Masse à recouvrer et taux de récupération. "
-                              "Le contentieux se recouvre lentement : les ratios s'y "
-                              "lisent en fractions de pourcent, pas en dizaines.")
+                              "Masse à recouvrer et taux de récupération.")
                 c = ctx_per.sort_values("mois_num")
                 if c.empty:
                     graphe_vide()
@@ -3774,7 +3744,7 @@ with onglets[4]:
                                 totals=dict(marker=dict(color=BLEU_NUIT)),
                                 hovertemplate="%{x}<br>%{y:,.0f} KDA<extra></extra>"))
                             fig.update_layout(hovermode="closest",
-                                              title=f"Formation de la masse — "
+                                              title=f"Formation de la masse - "
                                                     f"{ds.MOIS_FR[mois_ref - 1]}")
                             afficher(styler(fig, 390, "KDA", legende=False))
 
@@ -3821,7 +3791,7 @@ with onglets[4]:
 
 
 # ==============================================================================
-# ONGLET 6 — QUALITE D'ACCEPTATION
+# ONGLET 6 - QUALITE D'ACCEPTATION
 # ==============================================================================
 with onglets[5]:
     if _onglet_ouvert(5):
@@ -3878,8 +3848,7 @@ with onglets[5]:
 
                 # --- Carte de chaleur agences x mois ---------------------------------
                 titre_section("Qualité d'acceptation par agence", "banque",
-                              "Carte de chaleur : plus la case est foncée, plus le ratio "
-                              "d'impayés est élevé. Repérez les lignes durablement sombres.")
+                              "Plus la case est foncée, plus le ratio d'impayés est élevé.")
                 produit_hm = st.selectbox(
                     "Famille de produits analysée",
                     ["Tous Produits"] + ds.PRODUITS, index=0, key="qualite_produit")
@@ -3892,7 +3861,7 @@ with onglets[5]:
                     graphe_vide()
                 else:
                     grille = grille.reindex([a for a in agences_comparees if a in grille.index])
-                    # CHANGE le 30/08/2026, a la demande du metier : l'echelle etait
+                    # L'echelle etait
                     # lineaire sur toute la plage (0 au maximum observe, ~6-7%), mais
                     # l'immense majorite des vraies valeurs se situent tres bas
                     # (0-2%) -- tout se retrouvait ecrase dans le premier quart de
@@ -3910,13 +3879,13 @@ with onglets[5]:
                         x=[ds.MOIS_COURT[m - 1] for m in grille.columns],
                         y=[ds.libelle(a) for a in grille.index],
                         zmin=0, zmax=z_max_affiche,
-                        # CHANGE le 09/11/2026 : en theme sombre, le bas de
+                        # En theme sombre, le bas de
                         # l'echelle etait la couleur du fond : cases invisibles.
                         colorscale=[[0, "#2E4058" if SOMBRE else SURFACE],
                                     [.12, "#5C4B1E" if SOMBRE else "#FFF0C2"],
                                     [.3, JAUNE], [.55, AMBRE],
                                     [.8, "#C0392B"], [1, ROUGE]],
-                        hovertemplate="%{y} — %{x} : %{z:.3f} %<extra></extra>",
+                        hovertemplate="%{y} - %{x} : %{z:.3f} %<extra></extra>",
                         xgap=2, ygap=2,
                         colorbar=dict(title=dict(text="%", font=dict(size=10)),
                                       thickness=12, len=.85, ticksuffix=" %")))
@@ -3924,7 +3893,7 @@ with onglets[5]:
                     afficher(styler(fig, 26 * len(grille) + 150, legende=False))
 
                 # --- Classement T vs T-1 du mois arrete ------------------------------
-                titre_section(f"Comparatif T / T-1 — {ds.MOIS_FR[mois_ref - 1]}", "risque",
+                titre_section(f"Comparatif T / T-1 - {ds.MOIS_FR[mois_ref - 1]}", "risque",
                               "Agences triées du ratio le plus faible (meilleure qualité) "
                               "au plus élevé.")
                 cmp_ = q[(q["agence"].isin(agences_comparees))
@@ -3936,7 +3905,7 @@ with onglets[5]:
                     cmp_["libelle"] = cmp_["agence"].map(ds.libelle)
                     cmp_ = cmp_.sort_values("t", ascending=False)
                     fig = go.Figure()
-                    # CORRIGE le 29/08/2026 : la barre T-1 etait conditionnee par
+                    # La barre T-1 etait conditionnee par
                     # "comparer_n1" -- un bouton qui controle la comparaison a
                     # L'ANNEE DERNIERE (valeur_n1), un concept sans rapport avec
                     # T-1 ici (qui signifie "mois precedent", deja calcule par
@@ -3958,7 +3927,7 @@ with onglets[5]:
 
 
 # ==============================================================================
-# ONGLET 7 — CMP RESSOURCES
+# ONGLET 7 - CMP RESSOURCES
 # ==============================================================================
 # Cette feuille est batie a l'envers du reste du reporting : les mois sont en
 # colonnes, sur une fenetre glissante, et il n'y a pas de ventilation par
@@ -3973,7 +3942,7 @@ with onglets[6]:
         if 6 not in ONGLETS_VISIBLES:
             acces_refuse()
         else:
-            # CORRIGE le 26/08/2026 : ce tab ignorait completement la date
+            # Ce tab ignorait completement la date
             # choisie dans la barre laterale -- il affichait TOUJOURS le
             # dernier depot disponible, quel que soit le mois selectionne.
             # On filtre maintenant CMP au mois choisi (ANNEE_N/MOIS_MAX, deja
@@ -4030,7 +3999,7 @@ with onglets[6]:
                     f"**Aucun CMP Ressources déposé jusqu'à "
                     f"{_contrat.MOIS_FR[MOIS_MAX - 1]} {ANNEE_N}.**")
             else:
-                # CHANGE le 09/11/2026 (demande) : comme la LLD, on affiche les
+                # Comme la LLD, on affiche les
                 # mois disponibles meme si le mois choisi n'est pas encore
                 # depose (avant : simple avertissement, onglet vide). Le
                 # dernier mois montre est alors le dernier mois depose ; un
@@ -4104,9 +4073,7 @@ with onglets[6]:
                 # ---- Ciseau taux de placement / coût des ressources ------------------
                 titre_section("Effet de ciseau : placement contre coût de la ressource",
                               "balance",
-                              "L'écart entre les deux courbes est la marge. La surface "
-                              "colorée matérialise le spread : c'est là que se joue la "
-                              "rentabilité, indépendamment des volumes produits.")
+                              "La surface colorée entre les deux courbes est le spread.")
 
                 placement_serie = cmp_serie("Taux moyen de placement de l'ensemble du portefeuille")
                 cout_serie = cmp_serie("Coût des ressources de l'ensemble de la société")
@@ -4141,10 +4108,8 @@ with onglets[6]:
 
                 with colg:
                     titre_section("Taux moyen de placement", "courbe",
-                                  "Trois assiettes : la production du mois, le cumul de "
-                                  "l'année, et l'ensemble du portefeuille. L'écart entre "
-                                  "production du mois et portefeuille annonce la "
-                                  "trajectoire du rendement.")
+                                  "Production du mois, cumul de l'année et ensemble du "
+                                  "portefeuille.")
                     fig = go.Figure()
                     for nom, coul, epais in (
                             ("Taux moyen de placement du mois", BLEU, 3),
@@ -4162,9 +4127,8 @@ with onglets[6]:
 
                 with cold:
                     titre_section("Coût des ressources longues", "monnaie",
-                                  "Le coût marginal (ressources levées dans le mois) "
-                                  "précède toujours le coût moyen : c'est un indicateur "
-                                  "avancé de la marge des mois à venir.")
+                                  "Coût marginal (ressources levées dans le mois) et coût "
+                                  "moyen.")
                     fig = go.Figure()
                     for nom, coul, epais in (
                             ("Coût des ressources (longues) levées au cours du mois", AMBRE, 3),
@@ -4184,9 +4148,8 @@ with onglets[6]:
 
                 # ---- Marges ----------------------------------------------------------
                 titre_section("Spread marginal et spread moyen", "balance",
-                              "Le spread marginal (B−E) porte sur la production récente, "
-                              "le spread moyen (C−F) sur tout le stock. Quand le marginal "
-                              "passe sous le moyen, la marge globale est appelée à baisser.")
+                              "Spread marginal (B-E) sur la production récente, spread "
+                              "moyen (C-F) sur tout le stock.")
                 marge_marg = cmp_serie("B-E : Spread marginal sur ressource longue")
                 marge_moy = cmp_serie("C-F : Spread moyen sur ressource longue")
                 if marge_marg.empty or marge_moy.empty:
@@ -4217,9 +4180,7 @@ with onglets[6]:
                 with colg:
                     titre_section("Risque de taux", "alerte",
                                   "Part des ressources à taux variable dans le risque "
-                                  "total. Plus elle est élevée, plus une remontée des "
-                                  "taux de marché se répercute vite sur le coût de la "
-                                  "ressource, sans que les loyers suivent.")
+                                  "total.")
                     tv = cmp_serie("Encours des ressources à taux variable", "Risque de taux")
                     rt = cmp_serie("Risque total du portefeuille", "Risque de taux")
                     ratio_rt = cmp_serie("Risque de taux : ( L/M )")
@@ -4258,7 +4219,7 @@ with onglets[6]:
                             marker=dict(colors=PALETTE_SERIES[:len(compo)],
                                         line=dict(color=SURFACE, width=2)),
                             textinfo="percent", textfont=dict(size=11, color="#FFFFFF"),
-                            hovertemplate="%{label}<br>%{value:,.0f} KDA — %{percent}"
+                            hovertemplate="%{label}<br>%{value:,.0f} KDA - %{percent}"
                                           "<extra></extra>"))
                         fig.update_layout(hovermode=False,
                                           legend=dict(orientation="v", x=1.0, y=.5,
@@ -4269,9 +4230,8 @@ with onglets[6]:
                 # ---- Risque de transformation ---------------------------------------
                 titre_section("Risque de transformation", "attente",
                               "Emplois à plus d'un an face aux ressources de même "
-                              "maturité. Un écart négatif signifie que les ressources "
-                              "longues couvrent les emplois longs : c'est la situation "
-                              "confortable. Un écart positif est un adossement à surveiller.")
+                              "maturité. Écart négatif : les ressources longues couvrent "
+                              "les emplois longs.")
                 emplois = cmp_serie("Emplois à plus d'un an", "Risque de transformation")
                 ressources = cmp_serie("Ressources à plus d'un an", "Risque de transformation")
                 ratio_transfo = cmp_serie("Risque de transformation : ( (O-P)/O )")
@@ -4351,7 +4311,7 @@ with onglets[6]:
 
 
 # ==============================================================================
-# ONGLET 8 — LLD
+# ONGLET 8 - LLD
 # ==============================================================================
 with onglets[7]:
     if _onglet_ouvert(7):
@@ -4362,7 +4322,7 @@ with onglets[7]:
         if 7 not in ONGLETS_VISIBLES:
             acces_refuse()
         else:
-            titre_section("Activité LLD — Location Longue Durée", "auto",
+            titre_section("Activité LLD - Location Longue Durée", "auto",
                           "Flotte gérée, portefeuille clients et recouvrement. "
                           "Périmètre national : cette activité n'est pas ventilée par agence.",
                           fraicheur="LLD")
@@ -4459,7 +4419,7 @@ with onglets[7]:
                         text=[f"{pct(v, 1, True)}  ({entier(n)} vs {entier(n1)})"
                               for v, n, n1 in zip(d["var"], d["valeur_n"], d["valeur_n1"])],
                         textposition="outside", textfont=dict(size=10)))
-                    fig.update_layout(title=f"Variation du parc par formule — "
+                    fig.update_layout(title=f"Variation du parc par formule - "
                                             f"{ds.MOIS_FR[mois_ref - 1]}")
                     afficher(styler(fig, 320, "Variation", legende=False, pct_y=True))
 
@@ -4486,8 +4446,7 @@ with onglets[7]:
 
                 with cold:
                     titre_section("Parc moyen par client", "balance",
-                                  "Un ratio en hausse traduit un approfondissement "
-                                  "des comptes existants plutôt qu'une conquête.")
+                                  "Nombre de véhicules du parc par client actif.")
                     if cl.empty or fl.empty:
                         graphe_vide()
                     else:
@@ -4504,8 +4463,7 @@ with onglets[7]:
             # --- Facturation et recouvrement LLD --------------------------------------
             if actif("Facturation versus encaissement du mois (LLD)"):
                 titre_section("Facturation versus encaissement du mois", "monnaie",
-                              "Montants en KDA. Le ratio LLD oscille fortement d'un mois "
-                              "à l'autre : la lecture cumulée est plus fiable.")
+                              "Montants en KDA.")
                 if fa.empty:
                     graphe_vide()
                 else:
@@ -4529,7 +4487,7 @@ with onglets[7]:
 
 
 # ==============================================================================
-# ONGLET 8 — BUDGET & ECARTS
+# ONGLET 8 - BUDGET & ECARTS
 # ==============================================================================
 with onglets[8]:
     if _onglet_ouvert(8):
@@ -4544,9 +4502,8 @@ with onglets[8]:
                 st.info("Le tableau « Budget annuel » est masqué dans les filtres.")
             else:
                 titre_section("Budget annuel et taux de réalisation", "budget",
-                              f"Le budget est proraté au mois arrêté "
-                              f"({mois_ref}/12 de l'enveloppe annuelle) pour comparer "
-                              f"ce qui est comparable.")
+                              f"Budget proraté au mois arrêté ({mois_ref}/12 de "
+                              f"l'enveloppe annuelle).")
 
                 bloc_budget = st.radio("Bloc analysé", ["Approbations", "Mises en force"],
                                        horizontal=True, key="budget_bloc")
@@ -4602,7 +4559,7 @@ with onglets[8]:
                               "vertical le budget attendu à date.")
                 fig = go.Figure()
                 etq = [p.replace("Leasing ", "") for p in b["produit"]]
-                # CORRIGE le 26/08/2026 : les barres utilisaient des labels TEXTE
+                # Les barres utilisaient des labels TEXTE
                 # (y=etq) pour l'axe, ce qui en fait un axe "categorie". Le repere
                 # "Budget prorate" (scatter) utilisait lui des positions NUMERIQUES
                 # (y=[i-.34, i+.34]) -- les deux systemes ne s'alignent pas sur un
@@ -4662,7 +4619,7 @@ with onglets[8]:
 
 
 # ==============================================================================
-# ONGLET 9 — DONNEES
+# ONGLET 9 - DONNEES
 # ==============================================================================
 with onglets[9]:
     if _onglet_ouvert(9):
@@ -4684,9 +4641,9 @@ with onglets[9]:
                 "Recouvrement amiable": donnees.recouvrement,
                 "Recouvrement contentieux": donnees.contentieux,
                 "Qualité d'acceptation": donnees.qualite,
-                "LLD — flotte": donnees.lld_flotte,
-                "LLD — clients": donnees.lld_clients,
-                "LLD — facturation": donnees.lld_facturation,
+                "LLD - flotte": donnees.lld_flotte,
+                "LLD - clients": donnees.lld_clients,
+                "LLD - facturation": donnees.lld_facturation,
             }
 
             choix = st.selectbox("Table", list(catalogue.keys()))
@@ -4712,7 +4669,7 @@ with onglets[9]:
                 table.to_csv(index=False, sep=";", decimal=",").encode("utf-8-sig"),
                 file_name="table_reporting.csv", mime="text/csv")
 
-            # CHANGE le 09/11/2026 (demande du metier) : le bouton telecharge le
+            # Le bouton telecharge le
             # classeur du MOIS CHOISI dans la barre laterale (avant : toujours le
             # plus recent). Changer le mois a gauche change donc le fichier
             # propose ; un mois sans classeur donne un bouton grise.
@@ -4736,7 +4693,7 @@ with onglets[9]:
 
 
 # ==============================================================================
-# ONGLET 11 — ALIMENTATION
+# ONGLET 11 - ALIMENTATION
 # ==============================================================================
 # C'est ici que le metier depose les classeurs CMP Ressources et LLD.
 #
@@ -4747,7 +4704,7 @@ with onglets[9]:
 def _repercuter_sur_reporting(domaine_cle: str, annee_cible: int, mois_cible: int,
                               debut_message: str) -> list:
     """
-    AJOUTE le 09/11/2026. Met a jour le classeur Excel du mois et, pour la
+    Met a jour le classeur Excel du mois et, pour la
     LLD, la photo du dernier jour (lue par l'onglet LLD), apres un depot OU
     une annulation de depot. Avant, ce code n'existait que pour le depot :
     une annulation laissait les chiffres annules dans le classeur et sur le
@@ -4772,8 +4729,7 @@ def _repercuter_sur_reporting(domaine_cle: str, annee_cible: int, mois_cible: in
         messages.append((
             "info",
             f"Le reporting de {nom_mois_cible} {annee_cible} n'est pas encore "
-            f"généré — cette modification sera intégrée automatiquement dès sa "
-            f"génération.", None))
+            f"généré. La modification sera prise en compte à sa génération.", None))
         return messages
 
     # (a) Le classeur Excel du mois (feuilles LLD / CMP)
@@ -4790,7 +4746,7 @@ def _repercuter_sur_reporting(domaine_cle: str, annee_cible: int, mois_cible: in
             f"reporting : rien n'est perdu, la mise à jour pourra être refaite.",
             f"{type(erreur_maj).__name__} : {erreur_maj}"))
     else:
-        # AJOUTE le 09/11/2026 : le recalcul Excel peut echouer sans erreur
+        # Le recalcul Excel peut echouer sans erreur
         # (il renvoie juste un message). Le classeur est alors bien mis a
         # jour, mais ses formules (cumuls, variations) n'ont plus de
         # resultat enregistre : un apercu Outlook / telephone les montre vides.
@@ -4820,9 +4776,8 @@ def _repercuter_sur_reporting(domaine_cle: str, annee_cible: int, mois_cible: in
     if classeur_ok and photo_ok:
         messages.append((
             "info",
-            f"Le reporting de **{nom_mois_cible} {annee_cible}** existait déjà — "
-            f"mis à jour immédiatement, visible dès maintenant sur le dashboard "
-            f"et dans l'archive Excel.", None))
+            f"Reporting de **{nom_mois_cible} {annee_cible}** mis à jour "
+            f"(dashboard et archive Excel).", None))
     return messages
 
 
@@ -4856,8 +4811,8 @@ with onglets[10]:
 
             if peut_importer:
                 st.success(
-                    f"Connecté en tant que **{utilisateur['nom']}** — autorisé à "
-                    f"déposer : {' et '.join(domaines)}.")
+                    f"Connecté en tant que **{utilisateur['nom']}**. Dépôt autorisé : "
+                    f"{' et '.join(domaines)}.")
             else:
                 st.info(
                     f"Connecté en tant que **{utilisateur['nom']}** "
@@ -4889,12 +4844,10 @@ with onglets[10]:
             # ---- Depot d'un classeur -------------------------------------------------
             st.write("")
             titre_section("Déposer le classeur du mois", "contrat",
-                          "Choisissez le domaine que vous déposez, puis sélectionnez "
-                          "le mois d'arrêté. Un mois déjà présent est remplacé par la "
-                          "version la plus récente : le métier peut donc corriger un "
-                          "arrêté publié.")
+                          "Choisissez le domaine, puis le mois d'arrêté. Un mois déjà "
+                          "présent est remplacé par le nouveau dépôt.")
 
-            # AJOUTE (08/11/2026) : resultat du DERNIER depot, garde en memoire de
+            # Resultat du DERNIER depot, garde en memoire de
             # session pour survivre au rechargement de la page qui suit le depot.
             # Reste affiche jusqu'au depot suivant, ou jusqu'au clic sur "Masquer".
             messages_depot = st.session_state.get("messages_depot")
@@ -4948,7 +4901,7 @@ with onglets[10]:
                     # contient : le métier déclare lui-même le mois qu'il dépose.
                     col_m, col_a, _ = st.columns([2, 2, 4])
                     with col_m:
-                        # CORRIGE le 29/08/2026 : sans 'index=', ce selectbox
+                        # Sans 'index=', ce selectbox
                         # retombe sur Janvier (premiere option) des que sa
                         # memoire de widget est vide -- ce qui arrive a CHAQUE
                         # rafraichissement de page, meme avec la connexion
@@ -5007,7 +4960,7 @@ with onglets[10]:
                         st.markdown("**Contenu détecté :**")
                         for d in domaines_apercu:
                             st.markdown(
-                                f"- **{d['domaine']}** — "
+                                f"- **{d['domaine']}** - "
                                 f"{d['lignes']} lignes, {d['mois']} mois dans le fichier"
                                 + (" · *remplace un arrêté déjà enregistré*"
                                    if d.get("deja_present") else ""))
@@ -5021,7 +4974,7 @@ with onglets[10]:
 
                         if st.button("Enregistrer dans l'historique", type="primary",
                                      disabled=not confirmer):
-                            # CHANGE (08/11/2026) : les messages du depot ne sont
+                            # Les messages du depot ne sont
                             # plus affiches directement. La page est rechargee
                             # juste apres (st.rerun, plus bas) et tout message
                             # affiche avant disparaissait en une fraction de
@@ -5049,7 +5002,7 @@ with onglets[10]:
                             for d in resultat["domaines"]:
                                 messages.append((
                                     "succes",
-                                    f"{d['domaine']} enregistré — arrêté au "
+                                    f"{d['domaine']} enregistré - arrêté au "
                                     f"{jj_mm_aaaa(d.get('arrete'))}, "
                                     f"{d.get('lignes', 0)} lignes versées.", None))
 
@@ -5067,7 +5020,7 @@ with onglets[10]:
 
                             if resultat["domaines"]:
                                 st.cache_data.clear()
-                                # CORRIGE le 29/08/2026 : sans ceci, le file_uploader
+                                # Sans ceci, le file_uploader
                                 # (key="depot_metier") garde son fichier "selectionne"
                                 # meme apres le rerun -- Streamlit ne vide jamais un
                                 # uploader tout seul. Vider explicitement la cle fait
@@ -5087,7 +5040,7 @@ with onglets[10]:
             # ---- Correction d'un depot errone ---------------------------------------
             if peut_importer and not j.empty:
                 with st.expander("Annuler le dernier dépôt", expanded=False):
-                    # CHANGE (09/11/2026) : l'ancien texte disait « le mois
+                    # L'ancien texte disait « le mois
                     # precedent redevient la reference » -- faux : c'est le DEPOT
                     # precedent (souvent du meme mois) qui reprend la main. Cas
                     # vecu : deux depots LLD d'octobre identiques, annuler le
@@ -5103,7 +5056,7 @@ with onglets[10]:
                         "Domaine", ["cmp", "lld"],
                         format_func=lambda d: "CMP Ressources" if d == "cmp" else "LLD",
                         key="domaine_annule")
-                    # AJOUTE (09/11/2026) : on montre AVANT le clic quel depot
+                    # On montre AVANT le clic quel depot
                     # sera annule, et ce qui restera pour son mois.
                     _depots_dom = j[j["domaine"] == domaine_annule].sort_values("date_depot")
                     if _depots_dom.empty:
@@ -5124,7 +5077,7 @@ with onglets[10]:
                                if not _meme_mois.empty else
                                "Aucun autre dépôt pour ce mois : ses chiffres seront retirés."))
                     if cold.button("Annuler ce dépôt", key="bouton_annuler"):
-                        # CHANGE (09/11/2026) : (1) le message etait efface par le
+                        # (1) le message etait efface par le
                         # st.rerun() juste apres ; (2) le classeur et la photo du
                         # mois concerne n'etaient PAS mis a jour : ils gardaient
                         # les chiffres annules. On note d'abord le mois du depot
@@ -5137,7 +5090,7 @@ with onglets[10]:
                         message = magasin.annuler_dernier_depot(domaine_annule)
                         annule = message.startswith("Dépôt du")
                         messages = [("succes" if annule else "info", message, None)]
-                        # AJOUTE (09/11/2026) : dire ce qui s'applique maintenant
+                        # Dire ce qui s'applique maintenant
                         # pour ce mois (sinon « rien n'a change » parait un bug).
                         if annule and arrete_annule is not None and not pd.isna(arrete_annule):
                             _restants = magasin.journal()
@@ -5228,7 +5181,7 @@ with onglets[10]:
                         except Exception as erreur:
                             erreurs_derog, apercu_derog = None, None
                             st.error(
-                                f"Impossible de vérifier le fichier — la base "
+                                f"Impossible de vérifier le fichier - la base "
                                 f"est-elle joignable ? Détail : {erreur}")
 
                         if erreurs_derog:
@@ -5244,7 +5197,7 @@ with onglets[10]:
                             if len(sans_effet) > 0:
                                 st.caption(
                                     f"{len(sans_effet)} ligne(s) sans effet "
-                                    f"(catégorie déjà à cette valeur) — ne seront "
+                                    f"(catégorie déjà à cette valeur) - ne seront "
                                     f"ni appliquées ni journalisées.")
 
                             st.markdown("**Aperçu avant → après :**")
@@ -5277,12 +5230,12 @@ with onglets[10]:
                                         apercu_derog, utilisateur=utilisateur["login"])
                                     if erreur_ecriture:
                                         st.error(
-                                            f"ERREUR — aucune modification appliquée "
+                                            f"ERREUR - aucune modification appliquée "
                                             f"(annulée automatiquement). "
                                             f"Détail : {erreur_ecriture}")
                                     else:
                                         st.success(f"{nb} dérogation(s) appliquée(s).")
-                                        # AJOUTE (09/11/2026) : les derogations modifient
+                                        # Les derogations modifient
                                         # la base, PAS le classeur Excel ni le dashboard,
                                         # deja produits. Sans ce rappel, un classeur sans
                                         # les derogations pouvait partir aux managers.
@@ -5301,7 +5254,7 @@ with onglets[10]:
 
 
 # ==============================================================================
-# ONGLET 12 — ADMINISTRATION  (ajoute le 18/10/2026)
+# ONGLET 12 - ADMINISTRATION  (ajoute le 18/10/2026)
 # ==============================================================================
 # Tout le contenu est dans ecran_admin.py ; on lui passe les outils
 # d'affichage du dashboard pour qu'il ait exactement le meme aspect.

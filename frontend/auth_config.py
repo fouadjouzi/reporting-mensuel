@@ -163,7 +163,7 @@ ROLES = {
 # importer_cmp  : peut deposer le classeur CMP Ressources
 # importer_lld  : peut deposer le classeur LLD
 # deroger       : peut saisir des derogations sur les categories de risque
-# voir_journal  : (historique, plus utilise depuis la v2)
+# voir_journal  : (historique, plus utilise)
 # administrer   : voit l'onglet Administration en entier (acces des
 #                 utilisateurs, sessions en cours, journaux d'audit, etat)
 # voir_audit    : voit l'onglet Administration en LECTURE SEULE (journaux
@@ -298,7 +298,7 @@ def roles_non_configures() -> list[str]:
 # connexion aux bases n'est pas branchee.
 
 # ==============================================================================
-# 3. COMPTES LOCAUX (en attendant l'Active Directory -- v2)
+# 3. COMPTES LOCAUX (en attendant l'Active Directory)
 # ==============================================================================
 # Tant que l'annuaire AD n'est pas branche (configuration LDAP absente), on
 # utilise des COMPTES PARTAGES NON NOMINATIFS, un par role -- methode

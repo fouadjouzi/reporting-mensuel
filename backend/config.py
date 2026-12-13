@@ -171,7 +171,7 @@ def _resoudre_base(variable, prefixe, mois_avant=False, defaut=None):
     restauree du dernier mois clos (ou du mois d'avant si mois_avant=True),
     suffixe compris. Sinon, renvoie le nom ecrit tel quel.
 
-    'defaut' (AJOUTE le 22/10/2026, v2) : valeur prise si la variable est
+    'defaut' : valeur prise si la variable est
     absente du .env. Sert a BASE_ENTREPOT_CR, nouvelle variable : un ancien .env
     qui ne la contient pas continue de fonctionner (AUTO).
     """

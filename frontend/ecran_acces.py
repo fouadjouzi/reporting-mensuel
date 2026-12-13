@@ -85,7 +85,7 @@ def _bloc_import(utilisateur: dict, profils: list[dict], meta: dict) -> None:
             "il n'est pas enregistré. **Importer ne donne aucun accès.**")
         if meta:
             st.caption(f"Dernier import : {meta['importe_le']} par "
-                       f"{meta['importe_par']} — {len(profils)} profils.")
+                       f"{meta['importe_par']} - {len(profils)} profils.")
         if not annuaire.actif():
             st.info("Disponible quand l'Active Directory est activé "
                     "(réglages LDAP_ du fichier .env).")
@@ -149,7 +149,7 @@ def _bloc_affectation(utilisateur: dict, profils: list[dict]) -> None:
             # La cle change avec le filtre : la selection repart a zero quand
             # on change de recherche, ce qui evite de donner un acces a une
             # personne cochee puis masquee par le filtre.
-            # CHANGE le 09/11/2026 : + un numero de « tour », augmente apres
+            # + un numero de « tour », augmente apres
             # chaque « Donner l'accès ». Avant, apres le clic, le tableau
             # gardait les personnes cochees (meme cle) et le bouton affichait
             # encore « Donner l'accès (n) » : on repart maintenant d'un
