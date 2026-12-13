@@ -359,9 +359,9 @@ def main() -> None:
     historique_lld(annee, arrete).to_csv(DOSSIER_HISTORIQUE / "lld.csv", index=False)
     pd.DataFrame([
         {"domaine": "cmp", "date_depot": pd.Timestamp(arrete) + pd.Timedelta(days=6, hours=10), "date_arrete": arrete.isoformat(),
-         "fichier": f"CMP_{arrete.isoformat()}_demo.xlsx", "utilisateur": "demo", "lignes": 14 * 17},
+         "fichier": f"CMP_{arrete.isoformat()}.xlsx", "utilisateur": "controle.gestion", "lignes": 14 * 17},
         {"domaine": "lld", "date_depot": pd.Timestamp(arrete) + pd.Timedelta(days=7, hours=9), "date_arrete": arrete.isoformat(),
-         "fichier": f"LLD_{arrete.isoformat()}_demo.xlsx", "utilisateur": "demo", "lignes": 0},
+         "fichier": f"LLD_{arrete.isoformat()}.xlsx", "utilisateur": "controle.gestion", "lignes": 0},
     ]).to_csv(DOSSIER_HISTORIQUE / "journal.csv", index=False)
     print("historique CMP et LLD :", DOSSIER_HISTORIQUE.relative_to(RACINE))
 
