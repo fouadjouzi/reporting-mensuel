@@ -4,6 +4,26 @@ Tableau de bord de la direction et chaîne de clôture mensuelle automatisée po
 
 > Code publié avec l'accord de l'employeur, en version anonymisée : les noms de la société, des serveurs, des bases et des personnes ont été remplacés. La démonstration tourne sur des données fictives.
 
+## Aperçu
+
+Captures de la démonstration (données fictives).
+
+**Vue d'ensemble** : indicateurs du mois arrêté comparés à l'année précédente, production mensuelle et taux de transformation.
+
+![Vue d'ensemble](docs/captures/vue_ensemble.png)
+
+**CMP Ressources** : taux de placement, coût des ressources et spread, mois par mois.
+
+![CMP Ressources](docs/captures/cmp_ressources.png)
+
+**Budget & Écarts** : réalisation du budget par famille de produits et écart par agence.
+
+![Budget et écarts](docs/captures/budget.png)
+
+**LLD** : flotte, clients et composition du parc en location longue durée.
+
+![LLD](docs/captures/lld.png)
+
 ## Le point de départ
 
 Chaque début de mois, il fallait :
